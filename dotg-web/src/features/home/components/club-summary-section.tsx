@@ -1,3 +1,4 @@
+import { homeCopy as uiCopy } from "../../../content/copy/home.ts";
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,16 +7,16 @@ import { getPublicSiteSettings } from "@/features/settings/public-queries";
 
 const values = [
   {
-    title: "위대한 게임을",
-    description: "그리자! 학기 프로젝트로 초거대 공룡만한 합작을!",
+    title: uiCopy.clubSummarySection.values1Title,
+    description: uiCopy.clubSummarySection.values1Description,
   },
   {
-    title: "아름다운 게임을",
-    description: "탐험하자! 분기마다 파티를 모아 전국의 컨퍼런스를 찾아서!",
+    title: uiCopy.clubSummarySection.values2Title,
+    description: uiCopy.clubSummarySection.values2Description,
   },
   {
-    title: "자랑스런 게임을",
-    description: "도전해보자! 전국의 겜창부와 만나 BIC, PlayX4, UNICODE에 나가보자!",
+    title: uiCopy.clubSummarySection.values3Title,
+    description: uiCopy.clubSummarySection.values3Description,
   },
 ];
 
@@ -26,9 +27,9 @@ export async function ClubSummarySection() {
     <section className="py-16">
       <Container className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div className="space-y-4">
-          <p className="text-sm font-semibold text-primary">동아리 소개</p>
+          <p className="text-sm font-semibold text-primary">{uiCopy.clubSummarySection.description}</p>
           <h2 className="text-2xl font-semibold tracking-normal sm:text-3xl">
-            상상해오던 너의 게임을 우리와 함께
+            {uiCopy.clubSummarySection.heading}
           </h2>
           <p className="text-sm leading-7 text-neutral-600 dark:text-neutral-300">
             {siteSettings.shortDescription}
@@ -37,7 +38,7 @@ export async function ClubSummarySection() {
             className={buttonClasses({ variant: "secondary" })}
             href="/about"
           >
-            동아리 소개 보기
+            {uiCopy.clubSummarySection.link}
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">

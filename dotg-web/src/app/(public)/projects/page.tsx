@@ -1,3 +1,4 @@
+import { publicPagesCopy as uiCopy } from "../../../content/copy/public-pages.ts";
 import type { Metadata } from "next";
 import { getCanonicalUrl } from "@/config/site-url";
 import { Container } from "@/components/ui/container";
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: getCanonicalUrl("/projects"),
   },
-  title: "프로젝트",
-  description: "DotG 게임창작부에서 진행하는 프로젝트를 소개합니다.",
+  title: uiCopy.projectsPage.metadataTitle,
+  description: uiCopy.projectsPage.metadataDescription,
 };
 
 export default async function ProjectsPage() {
@@ -19,8 +20,8 @@ export default async function ProjectsPage() {
   return (
     <Container className="space-y-10 py-16">
       <SectionHeading
-        title="프로젝트"
-        description="아이디어를 실제 게임으로 발전시키는 과정을 소개합니다."
+        title={uiCopy.projectsPage.title}
+        description={uiCopy.projectsPage.description}
       />
       <ProjectGrid projects={projects} />
     </Container>

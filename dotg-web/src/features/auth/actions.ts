@@ -1,5 +1,7 @@
 "use server";
 
+import { authCopy as uiCopy } from "../../content/copy/auth.ts";
+
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -7,7 +9,7 @@ import { getSafeAdminReturnPath } from "./redirects";
 import { isContentManagerRole, type LoginActionState } from "./types";
 import { validateLoginForm } from "./validation";
 
-const authMismatchMessage = "이메일 또는 비밀번호를 확인해 주세요.";
+const authMismatchMessage = uiCopy.actions.authMismatchMessage;
 
 export async function loginAction(
   _previousState: LoginActionState,
@@ -16,7 +18,7 @@ export async function loginAction(
   if (!isSupabaseConfigured()) {
     return {
       status: "error",
-      message: "Supabase 인증 환경이 설정되지 않았습니다.",
+      message: uiCopy.actions.message,
     };
   }
 
@@ -48,7 +50,7 @@ export async function loginAction(
     await supabase.auth.signOut({ scope: "local" });
     return {
       status: "error",
-      message: "로그인 처리 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+      message: uiCopy.actions.message2,
     };
   }
 
@@ -62,7 +64,7 @@ export async function loginAction(
     await supabase.auth.signOut({ scope: "local" });
     return {
       status: "error",
-      message: "관리자 프로필 설정을 확인해 주세요.",
+      message: uiCopy.actions.message3,
     };
   }
 
@@ -70,7 +72,7 @@ export async function loginAction(
     await supabase.auth.signOut({ scope: "local" });
     return {
       status: "error",
-      message: "이 계정에는 관리자 페이지 접근 권한이 없습니다.",
+      message: uiCopy.actions.message4,
     };
   }
 

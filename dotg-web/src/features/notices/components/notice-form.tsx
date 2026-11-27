@@ -1,5 +1,7 @@
 "use client";
 
+import { noticesCopy as uiCopy } from "../../../content/copy/notices.ts";
+
 import { useActionState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form-field";
@@ -35,22 +37,22 @@ export function NoticeForm({ initialNotice, mode }: NoticeFormProps) {
       ) : null}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <FormField error={state.fieldErrors?.title} htmlFor="notice-title" label="공지 제목" required>
+        <FormField error={state.fieldErrors?.title} htmlFor="notice-title" label={uiCopy.noticeForm.noticeTitleLabel} required>
           <Input id="notice-title" name="title" required defaultValue={initialNotice?.title ?? ""} />
         </FormField>
-        <FormField error={state.fieldErrors?.slug} htmlFor="notice-slug" label="slug" required>
+        <FormField error={state.fieldErrors?.slug} htmlFor="notice-slug" label={uiCopy.noticeForm.noticeSlugLabel} required>
           <Input id="notice-slug" name="slug" required defaultValue={initialNotice?.slug ?? ""} />
         </FormField>
       </div>
 
-      <FormField error={state.fieldErrors?.summary} htmlFor="notice-summary" label="요약" required>
+      <FormField error={state.fieldErrors?.summary} htmlFor="notice-summary" label={uiCopy.noticeForm.noticeSummaryLabel} required>
         <Textarea id="notice-summary" name="summary" required defaultValue={initialNotice?.summary ?? ""} />
       </FormField>
       <FormField
-        description="plain text로 입력합니다. 빈 줄은 문단 구분으로 사용됩니다."
+        description={uiCopy.noticeForm.noticeContentDescription}
         error={state.fieldErrors?.content}
         htmlFor="notice-content"
-        label="본문"
+        label={uiCopy.noticeForm.noticeContentLabel}
         required
       >
         <Textarea id="notice-content" name="content" required defaultValue={initialNotice?.content ?? ""} />
@@ -60,30 +62,30 @@ export function NoticeForm({ initialNotice, mode }: NoticeFormProps) {
         <FormField
           error={state.fieldErrors?.publicationStatus}
           htmlFor="notice-publication-status"
-          label="공개 상태"
+          label={uiCopy.noticeForm.noticePublicationStatusLabel}
         >
           <Select
             id="notice-publication-status"
             name="publicationStatus"
             defaultValue={initialNotice?.publicationStatus ?? "draft"}
           >
-            <option value="draft">초안</option>
-            <option value="published">공개</option>
-            <option value="archived">보관</option>
+            <option value="draft">{uiCopy.noticeForm.option}</option>
+            <option value="published">{uiCopy.noticeForm.option2}</option>
+            <option value="archived">{uiCopy.noticeForm.option3}</option>
           </Select>
         </FormField>
         <div className="flex items-center gap-3 pt-7">
           <Checkbox id="notice-pinned" name="pinned" defaultChecked={initialNotice?.pinned ?? false} />
           <label className="text-sm font-medium" htmlFor="notice-pinned">
-            고정 공지로 표시
+            {uiCopy.noticeForm.label}
           </label>
         </div>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <NoticeSubmitButton label={mode === "create" ? "공지사항 생성" : "공지사항 저장"} />
+        <NoticeSubmitButton label={mode === "create" ? uiCopy.noticeForm.label2 : uiCopy.noticeForm.label3} />
         <p className="text-sm leading-6 text-neutral-500">
-          저장 시 관리자 권한과 Supabase RLS가 다시 검증됩니다.
+          {uiCopy.noticeForm.description}
         </p>
       </div>
     </form>

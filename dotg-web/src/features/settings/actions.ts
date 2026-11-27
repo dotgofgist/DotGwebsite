@@ -1,5 +1,7 @@
 "use server";
 
+import { settingsCopy as uiCopy } from "../../content/copy/settings.ts";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireContentManager } from "@/features/auth/server";
@@ -61,13 +63,13 @@ export async function updateSiteSettingsAction(
     .maybeSingle();
 
   if (save.error) {
-    return { status: "error", message: "Could not save site settings." };
+    return { status: "error", message: uiCopy.actions.message };
   }
 
   if (!save.data) {
     return {
       status: "error",
-      message: "Another admin saved site settings first. Refresh and try again.",
+      message: uiCopy.actions.message2,
     };
   }
 
@@ -100,7 +102,7 @@ export async function createContactItemAction(
     .single();
 
   if (error) {
-    return { status: "error", message: "Could not create contact item." };
+    return { status: "error", message: uiCopy.actions.message3 };
   }
 
   revalidateSettingsPaths();
@@ -117,7 +119,7 @@ export async function updateContactItemAction(
   if (!validation.ok) return validation.state;
 
   if (!validation.values.id) {
-    return { status: "error", message: "Contact item id is missing." };
+    return { status: "error", message: uiCopy.actions.message4 };
   }
 
   const supabase = await createServerSupabaseClient();
@@ -135,7 +137,7 @@ export async function updateContactItemAction(
     .eq("id", validation.values.id);
 
   if (error) {
-    return { status: "error", message: "Could not save contact item." };
+    return { status: "error", message: uiCopy.actions.message5 };
   }
 
   revalidateSettingsPaths();
@@ -186,7 +188,7 @@ export async function createSocialLinkAction(
     .single();
 
   if (error) {
-    return { status: "error", message: "Could not create social link." };
+    return { status: "error", message: uiCopy.actions.message6 };
   }
 
   revalidateSettingsPaths();
@@ -203,7 +205,7 @@ export async function updateSocialLinkAction(
   if (!validation.ok) return validation.state;
 
   if (!validation.values.id) {
-    return { status: "error", message: "Social link id is missing." };
+    return { status: "error", message: uiCopy.actions.message7 };
   }
 
   const supabase = await createServerSupabaseClient();
@@ -221,7 +223,7 @@ export async function updateSocialLinkAction(
     .eq("id", validation.values.id);
 
   if (error) {
-    return { status: "error", message: "Could not save social link." };
+    return { status: "error", message: uiCopy.actions.message8 };
   }
 
   revalidateSettingsPaths();

@@ -1,3 +1,4 @@
+import { publicPagesCopy as uiCopy } from "../../../../content/copy/public-pages.ts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCanonicalUrl, getSiteMetadataBase } from "@/config/site-url";
@@ -18,8 +19,8 @@ export async function generateMetadata({
 
   if (!notice) {
     return {
-      title: "공지사항을 찾을 수 없습니다",
-      description: "요청한 공지사항이 존재하지 않습니다.",
+      title: uiCopy.noticesSlugPage.title,
+      description: uiCopy.noticesSlugPage.description,
     };
   }
 

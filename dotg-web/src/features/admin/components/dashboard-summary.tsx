@@ -1,3 +1,5 @@
+import { adminCopy as uiCopy } from "../../../content/copy/admin.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
 import { getPublicationStatusLabel } from "@/features/recruitment/components/recruitment-status-badge";
 import { getRecruitmentStatusLabel } from "@/features/recruitment/components/recruitment-status";
 import type { AdminRecruitment } from "@/features/recruitment/types";
@@ -34,35 +36,35 @@ export function DashboardSummary({
   ).length;
   const recruitmentDescription = recruitment
     ? `${getPublicationStatusLabel(recruitment.publicationStatus)} · ${
-        recruitment.schedule.startsAt?.slice(0, 10) ?? "일정 미정"
+        recruitment.schedule.startsAt?.slice(0, 10) ?? uiCopy.dashboardSummary.recruitmentDescription
       }`
-    : "현재 지정된 모집 정보가 없습니다.";
+    : uiCopy.dashboardSummary.recruitmentDescription2;
 
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       <DashboardStatCard
-        description="등록된 프로젝트"
+        description={uiCopy.dashboardSummary.description}
         href="/admin/projects"
-        label="프로젝트"
+        label={uiCopy.dashboardSummary.label}
         value={projects.length}
       />
       <DashboardStatCard
-        description={`고정 공지 ${pinnedNoticeCount}개`}
+        description={formatCopy(uiCopy.dashboardSummary.description2, { pinnedNoticeCount: pinnedNoticeCount })}
         href="/admin/notices"
-        label="공지사항"
+        label={uiCopy.dashboardSummary.label2}
         value={notices.length}
       />
       <DashboardStatCard
         description={recruitmentDescription}
         href="/admin/recruitment"
-        label="모집 상태"
-        value={recruitment ? getRecruitmentStatusLabel(recruitment.status) : "미지정"}
+        label={uiCopy.dashboardSummary.label3}
+        value={recruitment ? getRecruitmentStatusLabel(recruitment.status) : uiCopy.dashboardSummary.value}
       />
       <DashboardStatCard
-        description={`연락처 ${activeContactCount}/${contactItems.length} · SNS ${activeSocialCount}/${socialLinks.length}`}
+        description={formatCopy(uiCopy.dashboardSummary.description3, { activeContactCount: activeContactCount, contactItemsLength: contactItems.length, activeSocialCount: activeSocialCount, socialLinksLength: socialLinks.length })}
         href="/admin/settings"
-        label="사이트 설정"
-        value={siteSettings ? "등록됨" : "미등록"}
+        label={uiCopy.dashboardSummary.label4}
+        value={siteSettings ? uiCopy.dashboardSummary.value2 : uiCopy.dashboardSummary.value3}
       />
     </div>
   );

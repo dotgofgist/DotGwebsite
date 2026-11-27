@@ -1,3 +1,4 @@
+import { sharedCopy as uiCopy } from "../../content/copy/shared.ts";
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { getPublicSocialLinks } from "@/features/settings/public-queries";
@@ -14,12 +15,12 @@ export async function SocialBanner() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.4fr] lg:items-start">
           <div className="space-y-3">
-            <p className="text-sm font-semibold text-primary">SNS</p>
+            <p className="text-sm font-semibold text-primary">{uiCopy.socialBanner.description}</p>
             <h2 className="text-2xl font-semibold tracking-normal sm:text-3xl">
-              활동 소식을 모아 보는 곳
+              {uiCopy.socialBanner.heading}
             </h2>
             <p className="max-w-xl text-sm leading-6 text-neutral-600 dark:text-neutral-300">
-              공개된 SNS 채널을 통해 프로젝트 기록과 동아리 소식을 확인할 수 있습니다.
+              {uiCopy.socialBanner.description2}
             </p>
           </div>
 
@@ -43,7 +44,7 @@ export async function SocialBanner() {
                         rel="noreferrer noopener"
                         target="_blank"
                       >
-                        {link.label} 새 탭에서 열기
+                        {link.label}{uiCopy.socialBanner.a}
                       </a>
                       {link.description ? (
                         <p className="text-sm leading-6 text-neutral-600 dark:text-neutral-300">

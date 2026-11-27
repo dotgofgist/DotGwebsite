@@ -1,3 +1,4 @@
+import { noticesCopy as uiCopy } from "../../content/copy/notices.ts";
 import { requireContentManager } from "@/features/auth/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { mapNoticeRowToAdminNotice } from "./admin-mappers";
@@ -37,7 +38,7 @@ export async function getAllAdminNotices(): Promise<AdminNotice[]> {
     .order("created_at", { ascending: false });
 
   if (error) {
-    throw new Error("관리자 공지사항 목록을 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error);
   }
 
   return data.map((row) => mapNoticeRowToAdminNotice(row));
@@ -60,7 +61,7 @@ export async function getAdminNoticeById(
     .maybeSingle();
 
   if (error) {
-    throw new Error("관리자 공지사항 상세를 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error2);
   }
 
   return data ? mapNoticeRowToAdminNotice(data) : undefined;

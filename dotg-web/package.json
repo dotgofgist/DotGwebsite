@@ -9,6 +9,9 @@
     "pnpm": ">=10 <11"
   },
   "scripts": {
+    "copy:catalog": "node --experimental-strip-types scripts/copy-catalog.mts",
+    "copy:check": "node --experimental-strip-types scripts/copy-catalog.mts --check",
+    "test:copy": "node --experimental-strip-types --test tests/copy.test.mts",
     "games:prepare": "python scripts/prepare-legacy-games.py",
     "games:import": "node --experimental-strip-types scripts/import-legacy-games.mts",
     "dev": "next dev",

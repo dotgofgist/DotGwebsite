@@ -1,3 +1,5 @@
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
 import Image from "next/image";
 import type { AdminProject } from "../types";
 
@@ -10,7 +12,7 @@ export function ProjectThumbnailPreview({ project }: ProjectThumbnailPreviewProp
     return (
       <div className="aspect-video overflow-hidden rounded-md border border-border bg-background">
         <Image
-          alt={`${project.title} 대표 이미지`}
+          alt={formatCopy(uiCopy.projectThumbnailPreview.alt, { projectTitle: project.title })}
           className="h-full w-full object-cover"
           height={360}
           sizes="(max-width: 768px) 100vw, 560px"
@@ -23,7 +25,7 @@ export function ProjectThumbnailPreview({ project }: ProjectThumbnailPreviewProp
 
   return (
     <div className="flex aspect-video items-center justify-center rounded-md border border-border bg-background text-sm text-neutral-500">
-      대표 이미지가 등록되지 않았습니다.
+      {uiCopy.projectThumbnailPreview.div}
     </div>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
+
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +14,7 @@ export function SiteImageSubmitButton({ label }: SiteImageSubmitButtonProps) {
 
   return (
     <Button aria-disabled={pending} disabled={pending} type="submit">
-      {pending ? "업로드 중" : label}
+      {pending ? uiCopy.siteImageSubmitButton.text : label}
     </Button>
   );
 }

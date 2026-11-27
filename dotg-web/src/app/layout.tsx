@@ -1,3 +1,4 @@
+import { publicPagesCopy as uiCopy } from "../content/copy/public-pages.ts";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { getCanonicalUrl, getSiteMetadataBase } from "@/config/site-url";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "DotG",
+        alt: uiCopy.siteLayout.metadataOpenGraphImages1Alt,
       },
     ],
   },

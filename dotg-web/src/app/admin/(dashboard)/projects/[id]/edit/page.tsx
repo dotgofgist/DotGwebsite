@@ -1,3 +1,5 @@
+import { adminPagesCopy as uiCopy } from "../../../../../../content/copy/admin-pages.ts";
+import { formatCopy } from "../../../../../../content/copy/format.ts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AdminPageHeader } from "@/components/shared/admin-page-header";
@@ -12,7 +14,7 @@ type EditProjectPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "프로젝트 수정",
+  title: uiCopy.projectsIdEditPage.metadataTitle,
 };
 
 export default async function EditProjectPage({
@@ -28,8 +30,8 @@ export default async function EditProjectPage({
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        description={`"${project.title}" 프로젝트를 수정합니다.`}
-        title="프로젝트 수정"
+        description={formatCopy(uiCopy.projectsIdEditPage.description, { projectTitle: project.title })}
+        title={uiCopy.projectsIdEditPage.title}
       />
       <ProjectThumbnailForm project={project} />
       <ProjectForm initialProject={project} mode="edit" />

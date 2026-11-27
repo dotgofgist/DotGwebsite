@@ -1,5 +1,7 @@
 "use server";
 
+import { projectsCopy as uiCopy } from "../../content/copy/projects.ts";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireContentManager } from "@/features/auth/server";
@@ -94,7 +96,7 @@ async function replaceRelations(
     .eq("project_id", projectId);
 
   if (deleteMembers.error) {
-    return { status: "error", message: "프로젝트 멤버 저장 중 문제가 발생했습니다." };
+    return { status: "error", message: uiCopy.actions.message };
   }
 
   const deleteLinks = await supabase
@@ -103,14 +105,14 @@ async function replaceRelations(
     .eq("project_id", projectId);
 
   if (deleteLinks.error) {
-    return { status: "error", message: "프로젝트 링크 저장 중 문제가 발생했습니다." };
+    return { status: "error", message: uiCopy.actions.message2 };
   }
 
   if (members.length > 0) {
     const result = await supabase.from("project_members").insert(members);
 
     if (result.error) {
-      return { status: "error", message: "프로젝트 멤버 저장 중 문제가 발생했습니다." };
+      return { status: "error", message: uiCopy.actions.message3 };
     }
   }
 
@@ -118,7 +120,7 @@ async function replaceRelations(
     const result = await supabase.from("project_links").insert(links);
 
     if (result.error) {
-      return { status: "error", message: "프로젝트 링크 저장 중 문제가 발생했습니다." };
+      return { status: "error", message: uiCopy.actions.message4 };
     }
   }
 
@@ -150,9 +152,9 @@ export async function createProjectAction(
       status: "error",
       message:
         error.code === "23505"
-          ? "이미 사용 중인 slug입니다."
-          : "프로젝트를 생성하지 못했습니다.",
-      fieldErrors: error.code === "23505" ? { slug: "이미 사용 중인 slug입니다." } : undefined,
+          ? uiCopy.actions.message5
+          : uiCopy.actions.message6,
+      fieldErrors: error.code === "23505" ? { slug: uiCopy.actions.fieldErrorsSlug } : undefined,
     };
   }
 
@@ -177,7 +179,7 @@ export async function updateProjectAction(
   const id = validation.values.id;
 
   if (!id) {
-    return { status: "error", message: "프로젝트 id가 없습니다." };
+    return { status: "error", message: uiCopy.actions.message7 };
   }
 
   const existing = await supabase
@@ -187,11 +189,11 @@ export async function updateProjectAction(
     .maybeSingle();
 
   if (existing.error) {
-    return { status: "error", message: "프로젝트를 불러오지 못했습니다." };
+    return { status: "error", message: uiCopy.actions.message8 };
   }
 
   if (!existing.data) {
-    return { status: "error", message: "프로젝트를 찾을 수 없습니다." };
+    return { status: "error", message: uiCopy.actions.message9 };
   }
 
   const { data, error } = await supabase
@@ -213,16 +215,16 @@ export async function updateProjectAction(
       status: "error",
       message:
         error.code === "23505"
-          ? "이미 사용 중인 slug입니다."
-          : "프로젝트를 저장하지 못했습니다.",
-      fieldErrors: error.code === "23505" ? { slug: "이미 사용 중인 slug입니다." } : undefined,
+          ? uiCopy.actions.message10
+          : uiCopy.actions.message11,
+      fieldErrors: error.code === "23505" ? { slug: uiCopy.actions.fieldErrorsSlug2 } : undefined,
     };
   }
 
   if (!data) {
     return {
       status: "error",
-      message: "Another admin saved this project first. Refresh and try again.",
+      message: uiCopy.actions.message12,
     };
   }
 

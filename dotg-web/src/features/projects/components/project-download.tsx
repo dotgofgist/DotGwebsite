@@ -1,5 +1,7 @@
 "use client";
 
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+
 import { useId, useState } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import type { ProjectLink, ProjectStatus } from "../types";
@@ -46,8 +48,8 @@ export function ProjectDownload({ links, status }: ProjectDownloadProps) {
         target="_blank"
       >
         <DownloadIcon />
-        {link.label.trim() || "다운로드"}
-        <span className="sr-only"> (새 탭에서 열기)</span>
+        {link.label.trim() || uiCopy.projectDownload.text}
+        <span className="sr-only">{uiCopy.projectDownload.label}</span>
       </a>
     ));
   }
@@ -70,7 +72,7 @@ export function ProjectDownload({ links, status }: ProjectDownloadProps) {
         type="button"
       >
         <DownloadIcon />
-        다운로드
+        {uiCopy.projectDownload.button}
       </button>
       <span
         className={`invisible absolute bottom-full left-0 z-10 w-max max-w-[calc(100vw-3rem)] pb-2 opacity-0 transition-opacity ${
@@ -83,8 +85,8 @@ export function ProjectDownload({ links, status }: ProjectDownloadProps) {
       >
         <span className="block rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white shadow-lg dark:bg-neutral-100 dark:text-neutral-900">
           {status === "released" || status === "archived"
-            ? "다운로드 파일을 준비 중입니다"
-            : "출시되지 않은 게임입니다"}
+            ? uiCopy.projectDownload.text2
+            : uiCopy.projectDownload.text3}
         </span>
       </span>
     </div>

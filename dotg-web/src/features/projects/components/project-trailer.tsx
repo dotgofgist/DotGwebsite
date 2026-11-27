@@ -1,3 +1,5 @@
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
 import { parseProjectTrailerUrl } from "../trailer";
 
 type ProjectTrailerProps = {
@@ -21,11 +23,11 @@ export function ProjectTrailer({ url, title, poster }: ProjectTrailerProps) {
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             src={trailer.src}
-            title={`${title} 트레일러`}
+            title={formatCopy(uiCopy.projectTrailer.title, { title: title })}
           />
         ) : (
           <video
-            aria-label={`${title} 트레일러`}
+            aria-label={formatCopy(uiCopy.projectTrailer.ariaLabel, { title: title })}
             className="h-full w-full object-contain"
             controls
             key={trailer.src}
@@ -42,7 +44,7 @@ export function ProjectTrailer({ url, title, poster }: ProjectTrailerProps) {
         rel="noopener noreferrer"
         target="_blank"
       >
-        트레일러 새 탭에서 보기
+        {uiCopy.projectTrailer.a}
       </a>
     </div>
   );

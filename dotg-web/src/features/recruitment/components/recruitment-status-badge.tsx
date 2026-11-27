@@ -1,10 +1,11 @@
+import { recruitmentCopy as uiCopy } from "../../../content/copy/recruitment.ts";
 import { Badge } from "@/components/ui/badge";
 import type { ContentStatus } from "../types";
 
 const publicationLabels: Record<ContentStatus, string> = {
-  draft: "초안",
-  published: "공개",
-  archived: "보관",
+  draft: uiCopy.recruitmentStatusBadge.publicationLabelsDraft,
+  published: uiCopy.recruitmentStatusBadge.publicationLabelsPublished,
+  archived: uiCopy.recruitmentStatusBadge.publicationLabelsArchived,
 };
 
 const publicationTones: Record<

@@ -1,6 +1,8 @@
+import { publicPagesCopy as uiCopy } from "../../../../content/copy/public-pages.ts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCanonicalUrl, getSiteMetadataBase } from "@/config/site-url";
+import { getProfiles } from "@/features/profiles/queries";
 import { ProjectDetail } from "@/features/projects/components/project-detail";
 import { getProjectBySlug } from "@/features/projects/queries";
 
@@ -18,8 +20,8 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "프로젝트를 찾을 수 없습니다",
-      description: "요청한 프로젝트가 존재하지 않습니다.",
+      title: uiCopy.projectsSlugPage.title,
+      description: uiCopy.projectsSlugPage.description,
     };
   }
 
@@ -56,5 +58,7 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  return <ProjectDetail project={project} />;
+  const profiles = project.members.length > 0 ? await getProfiles() : [];
+
+  return <ProjectDetail project={project} profiles={profiles} />;
 }

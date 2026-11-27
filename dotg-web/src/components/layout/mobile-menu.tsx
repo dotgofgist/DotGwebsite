@@ -1,5 +1,7 @@
 "use client";
 
+import { layoutCopy as uiCopy } from "../../content/copy/layout.ts";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -13,7 +15,7 @@ export function PublicDesktopNavigation() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="주요 메뉴" className="hidden lg:block">
+    <nav aria-label={uiCopy.mobileMenu.ariaLabel} className="hidden lg:block">
       <ul className="flex items-center gap-1">
         {publicNavigation.map((item) => {
           const active = isNavigationItemActive(pathname, item.href);
@@ -68,7 +70,7 @@ function MobileMenuContent({ pathname }: { pathname: string }) {
       <button
         aria-controls={mobileNavigationId}
         aria-expanded={open}
-        aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+        aria-label={open ? uiCopy.mobileMenu.ariaLabel2 : uiCopy.mobileMenu.ariaLabel3}
         className="inline-flex size-11 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-surface"
         onClick={() => setOpen((current) => !current)}
         type="button"
@@ -106,7 +108,7 @@ function MobileMenuContent({ pathname }: { pathname: string }) {
 
       {open ? (
         <nav
-          aria-label="모바일 주요 메뉴"
+          aria-label={uiCopy.mobileMenu.ariaLabel4}
           className="absolute inset-x-0 top-full border-b border-border bg-background px-4 py-3 shadow-sm"
           id={mobileNavigationId}
         >

@@ -1,5 +1,7 @@
 "use client";
 
+import { sharedCopy as uiCopy } from "../../content/copy/shared.ts";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -15,7 +17,7 @@ export function ConfirmDialog({
   triggerLabel,
   title,
   description,
-  confirmLabel = "삭제 확인",
+  confirmLabel = uiCopy.confirmDialog.text,
   onConfirm,
 }: ConfirmDialogProps) {
   const [open, setOpen] = useState(false);
@@ -39,12 +41,12 @@ export function ConfirmDialog({
           </p>
           {!onConfirm ? (
             <p className="mt-2 text-xs leading-5 text-neutral-500">
-              삭제 기능은 데이터베이스 연결 후 활성화됩니다.
+              {uiCopy.confirmDialog.description}
             </p>
           ) : null}
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <Button onClick={() => setOpen(false)} size="sm" type="button" variant="secondary">
-              취소
+              {uiCopy.confirmDialog.button}
             </Button>
             <Button
               disabled={!onConfirm}

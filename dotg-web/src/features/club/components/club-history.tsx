@@ -1,7 +1,8 @@
+import { clubCopy as uiCopy } from "../../../content/copy/club.ts";
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 
-const futureRecords = ["프로젝트", "게임잼", "발표와 회고"];
+const futureRecords = [uiCopy.clubHistory.futureRecords1, uiCopy.clubHistory.futureRecords2, uiCopy.clubHistory.futureRecords3];
 
 export function ClubHistory() {
   return (
@@ -10,12 +11,12 @@ export function ClubHistory() {
         <Card>
           <CardContent className="space-y-6 p-6 sm:p-8">
             <div className="max-w-2xl space-y-3">
-              <p className="text-sm font-semibold text-primary">활동 기록</p>
+              <p className="text-sm font-semibold text-primary">{uiCopy.clubHistory.description}</p>
               <h2 className="text-2xl font-semibold tracking-normal">
-                주요 활동을 순차적으로 기록할 예정입니다
+                {uiCopy.clubHistory.heading}
               </h2>
               <p className="text-sm leading-7 text-neutral-600 dark:text-neutral-300">
-                프로젝트, 게임잼, 발표와 같은 주요 활동을 이곳에 정리합니다.
+                {uiCopy.clubHistory.description2}
               </p>
             </div>
             <ul className="grid gap-3 sm:grid-cols-3">

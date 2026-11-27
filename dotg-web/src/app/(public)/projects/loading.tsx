@@ -1,3 +1,4 @@
+import { publicPagesCopy as uiCopy } from "../../../content/copy/public-pages.ts";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -5,8 +6,8 @@ export default function ProjectsLoading() {
   return (
     <Container className="space-y-10 py-16" aria-busy="true">
       <SectionHeading
-        title="프로젝트"
-        description="프로젝트 정보를 불러오고 있습니다."
+        title={uiCopy.projectsLoading.title}
+        description={uiCopy.projectsLoading.description}
       />
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (

@@ -1,3 +1,4 @@
+import { projectsCopy as uiCopy } from "../../content/copy/projects.ts";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getPublicStorageUrl } from "@/lib/supabase/storage";
 import { PROJECT_IMAGES_BUCKET } from "@/lib/supabase/storage-constants";
@@ -72,7 +73,7 @@ export async function getAllAdminProjects(): Promise<AdminProject[]> {
     .order("updated_at", { ascending: false });
 
   if (error) {
-    throw new Error("관리자 프로젝트 목록을 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error);
   }
 
   return data.map((row) =>
@@ -100,7 +101,7 @@ export async function getAdminProjectById(
     .maybeSingle();
 
   if (error) {
-    throw new Error("관리자 프로젝트 상세를 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error2);
   }
 
   return data

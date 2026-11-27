@@ -1,3 +1,4 @@
+import { gameSocialCopy as uiCopy } from "../../content/copy/game-social.ts";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../../lib/supabase/database.types.ts";
 import { requireSupabasePublicEnv } from "../../lib/supabase/env.ts";
@@ -15,7 +16,7 @@ export function nativeClient(accessToken?: string) {
   });
 }
 export async function readNativeBody(request: Request, limit: number): Promise<Uint8Array> {
-  if (Number(request.headers.get("content-length")) > limit) throw new Error("요청이 너무 큽니다.");
+  if (Number(request.headers.get("content-length")) > limit) throw new Error(uiCopy.nativeHttp.error);
   const reader = request.body?.getReader();
   if (!reader) return new Uint8Array();
   const chunks: Uint8Array[] = [];
@@ -24,7 +25,7 @@ export async function readNativeBody(request: Request, limit: number): Promise<U
     const { done, value } = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > limit) { await reader.cancel(); throw new Error("요청이 너무 큽니다."); }
+    if (size > limit) { await reader.cancel(); throw new Error(uiCopy.nativeHttp.error2); }
     chunks.push(value);
   }
   return new Uint8Array(Buffer.concat(chunks));

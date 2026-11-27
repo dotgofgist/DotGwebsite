@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPageHeader } from "@/components/shared/admin-page-header";
@@ -20,7 +21,7 @@ type AdminSettingsPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "사이트 설정",
+  title: uiCopy.settingsPage.metadataTitle,
 };
 
 function fallbackAdminSiteSettings(): AdminSiteSettings {
@@ -38,14 +39,14 @@ function fallbackAdminSiteSettings(): AdminSiteSettings {
 }
 
 function statusMessage(params: Record<string, string | string[] | undefined>) {
-  if (params.saved === "settings") return "사이트 설정을 저장했습니다.";
-  if (params.image === "logo") return "사이트 로고 이미지를 저장했습니다.";
-  if (params.image === "hero") return "Hero 이미지를 저장했습니다.";
-  if (params.image === "logo-removed") return "사이트 로고 이미지를 제거했습니다.";
-  if (params.image === "hero-removed") return "Hero 이미지를 제거했습니다.";
-  if (params.deleted === "contact") return "연락처를 삭제했습니다.";
-  if (params.deleted === "social") return "SNS 링크를 삭제했습니다.";
-  if (params.error) return "요청을 처리하지 못했습니다. 다시 시도해 주세요.";
+  if (params.saved === "settings") return uiCopy.settingsPage.text;
+  if (params.image === "logo") return uiCopy.settingsPage.text2;
+  if (params.image === "hero") return uiCopy.settingsPage.text3;
+  if (params.image === "logo-removed") return uiCopy.settingsPage.text4;
+  if (params.image === "hero-removed") return uiCopy.settingsPage.text5;
+  if (params.deleted === "contact") return uiCopy.settingsPage.text6;
+  if (params.deleted === "social") return uiCopy.settingsPage.text7;
+  if (params.error) return uiCopy.settingsPage.text8;
 
   return null;
 }
@@ -65,8 +66,8 @@ export default async function AdminSettingsPage({
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        title="사이트 설정"
-        description="사이트 기본 정보, 로고, Hero 이미지, 연락처, SNS 링크를 관리합니다."
+        title={uiCopy.settingsPage.title}
+        description={uiCopy.settingsPage.description}
       />
       {message ? (
         <p className="rounded-md border border-border bg-surface p-3 text-sm leading-6">
@@ -75,7 +76,7 @@ export default async function AdminSettingsPage({
       ) : null}
       {!siteSettings ? (
         <p className="rounded-md border border-border bg-surface p-3 text-sm leading-6 text-neutral-500">
-          아직 DB 설정 row가 없습니다. 현재 config 값을 초기값으로 표시하며 저장하면 singleton row가 생성됩니다.
+          {uiCopy.settingsPage.description2}
         </p>
       ) : null}
       <SiteSettingsForm initialSettings={settings} />
@@ -87,13 +88,13 @@ export default async function AdminSettingsPage({
       <section className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold tracking-normal">연락처</h2>
+            <h2 className="text-xl font-semibold tracking-normal">{uiCopy.settingsPage.heading}</h2>
             <p className="mt-1 text-sm text-neutral-500">
-              비활성 연락처는 공개 페이지에 표시되지 않습니다.
+              {uiCopy.settingsPage.description3}
             </p>
           </div>
           <Link className={buttonClasses()} href="/admin/settings/contacts/new">
-            새 연락처
+            {uiCopy.settingsPage.link}
           </Link>
         </div>
         <ContactItemList contactItems={contactItems} />
@@ -102,13 +103,13 @@ export default async function AdminSettingsPage({
       <section className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold tracking-normal">SNS 링크</h2>
+            <h2 className="text-xl font-semibold tracking-normal">{uiCopy.settingsPage.heading2}</h2>
             <p className="mt-1 text-sm text-neutral-500">
-              활성 상태이며 URL이 있는 SNS만 공개 페이지에 표시됩니다.
+              {uiCopy.settingsPage.description4}
             </p>
           </div>
           <Link className={buttonClasses()} href="/admin/settings/social-links/new">
-            새 SNS 링크
+            {uiCopy.settingsPage.link2}
           </Link>
         </div>
         <SocialLinkList socialLinks={socialLinks} />

@@ -1,5 +1,8 @@
 "use client";
 
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
+
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
@@ -31,9 +34,9 @@ export function ProjectThumbnailForm({ project }: ProjectThumbnailFormProps) {
   return (
     <section className="grid gap-5 rounded-lg border border-border bg-surface p-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-normal">대표 이미지</h2>
+        <h2 className="text-xl font-semibold tracking-normal">{uiCopy.projectThumbnailForm.heading}</h2>
         <p className="mt-1 text-sm leading-6 text-neutral-500">
-          JPEG, PNG, WebP 이미지를 5MB 이하로 업로드할 수 있습니다.
+          {uiCopy.projectThumbnailForm.description}
         </p>
       </div>
       <ProjectThumbnailPreview project={project} />
@@ -47,7 +50,7 @@ export function ProjectThumbnailForm({ project }: ProjectThumbnailFormProps) {
             {state.message}
           </p>
         ) : null}
-        <FormField htmlFor="project-thumbnail-image" label="대표 이미지 파일" required>
+        <FormField htmlFor="project-thumbnail-image" label={uiCopy.projectThumbnailForm.projectThumbnailImageLabel} required>
           <Input
             accept="image/jpeg,image/png,image/webp"
             aria-invalid={Boolean(state.message)}
@@ -65,10 +68,10 @@ export function ProjectThumbnailForm({ project }: ProjectThumbnailFormProps) {
           {confirmingRemove ? (
             <div className="rounded-md border border-border bg-background p-3 text-sm leading-6">
               <p className="font-semibold">
-                {project.title} 대표 이미지를 제거할까요?
+                {project.title}{uiCopy.projectThumbnailForm.description2}
               </p>
               <p className="text-neutral-500">
-                DB 경로를 비우고 기존 Storage object 삭제를 시도합니다.
+                {uiCopy.projectThumbnailForm.description3}
               </p>
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <Button
@@ -76,14 +79,14 @@ export function ProjectThumbnailForm({ project }: ProjectThumbnailFormProps) {
                   type="button"
                   variant="secondary"
                 >
-                  취소
+                  {uiCopy.projectThumbnailForm.button}
                 </Button>
                 <Button
-                  aria-label={`${project.title} 대표 이미지 제거`}
+                  aria-label={formatCopy(uiCopy.projectThumbnailForm.ariaLabel, { projectTitle: project.title })}
                   type="submit"
                   variant="danger"
                 >
-                  제거
+                  {uiCopy.projectThumbnailForm.button2}
                 </Button>
               </div>
             </div>
@@ -93,7 +96,7 @@ export function ProjectThumbnailForm({ project }: ProjectThumbnailFormProps) {
               type="button"
               variant="danger"
             >
-              대표 이미지 제거
+              {uiCopy.projectThumbnailForm.button3}
             </Button>
           )}
         </form>

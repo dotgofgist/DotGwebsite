@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../../../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -12,7 +13,7 @@ type EditSocialLinkPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "SNS 링크 수정",
+  title: uiCopy.settingsSocialLinksIdEditPage.metadataTitle,
 };
 
 export default async function EditSocialLinkPage({
@@ -28,11 +29,11 @@ export default async function EditSocialLinkPage({
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        title="SNS 링크 수정"
-        description="공개 노출 여부와 정렬 순서를 함께 관리합니다."
+        title={uiCopy.settingsSocialLinksIdEditPage.title}
+        description={uiCopy.settingsSocialLinksIdEditPage.description}
         action={
           <Link className={buttonClasses({ variant: "secondary" })} href="/admin/settings">
-            설정으로
+            {uiCopy.settingsSocialLinksIdEditPage.link}
           </Link>
         }
       />

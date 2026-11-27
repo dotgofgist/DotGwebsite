@@ -1,5 +1,7 @@
 "use client";
 
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
+
 import { useActionState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form-field";
@@ -37,26 +39,26 @@ export function SocialLinkForm({
         </p>
       ) : null}
       <div className="grid gap-4 md:grid-cols-2">
-        <FormField error={state.fieldErrors?.platform} htmlFor="social-platform" label="플랫폼" description="예: github, instagram, youtube" required>
+        <FormField error={state.fieldErrors?.platform} htmlFor="social-platform" label={uiCopy.socialLinkForm.socialPlatformLabel} description={uiCopy.socialLinkForm.socialPlatformDescription} required>
           <Input id="social-platform" name="platform" required defaultValue={initialSocialLink?.platform ?? ""} />
         </FormField>
-        <FormField error={state.fieldErrors?.label} htmlFor="social-label" label="표시 라벨" required>
+        <FormField error={state.fieldErrors?.label} htmlFor="social-label" label={uiCopy.socialLinkForm.socialLabelLabel} required>
           <Input id="social-label" name="label" required defaultValue={initialSocialLink?.label ?? ""} />
         </FormField>
       </div>
       <FormField
         error={state.fieldErrors?.url}
         htmlFor="social-url"
-        label="URL"
-        description="활성 SNS 링크에는 http 또는 https URL이 필요합니다."
+        label={uiCopy.socialLinkForm.socialUrlLabel}
+        description={uiCopy.socialLinkForm.socialUrlDescription}
       >
         <Input id="social-url" name="url" type="url" defaultValue={initialSocialLink?.url ?? ""} />
       </FormField>
-      <FormField error={state.fieldErrors?.description} htmlFor="social-description" label="설명">
+      <FormField error={state.fieldErrors?.description} htmlFor="social-description" label={uiCopy.socialLinkForm.socialDescriptionLabel}>
         <Textarea id="social-description" name="description" defaultValue={initialSocialLink?.description ?? ""} />
       </FormField>
       <div className="grid gap-4 md:grid-cols-2">
-        <FormField error={state.fieldErrors?.sortOrder} htmlFor="social-sort-order" label="정렬 순서">
+        <FormField error={state.fieldErrors?.sortOrder} htmlFor="social-sort-order" label={uiCopy.socialLinkForm.socialSortOrderLabel}>
           <Input
             id="social-sort-order"
             min={0}
@@ -68,11 +70,11 @@ export function SocialLinkForm({
         <div className="flex items-center gap-3 pt-7">
           <Checkbox id="social-is-active" name="isActive" defaultChecked={initialSocialLink?.isActive ?? false} />
           <label className="text-sm font-medium" htmlFor="social-is-active">
-            공개 SNS 링크로 표시
+            {uiCopy.socialLinkForm.label}
           </label>
         </div>
       </div>
-      <SettingsSubmitButton label={mode === "create" ? "SNS 링크 생성" : "SNS 링크 저장"} />
+      <SettingsSubmitButton label={mode === "create" ? uiCopy.socialLinkForm.label2 : uiCopy.socialLinkForm.label3} />
     </form>
   );
 }

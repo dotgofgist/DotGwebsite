@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPageHeader } from "@/components/shared/admin-page-header";
@@ -14,7 +15,7 @@ import {
 } from "@/features/settings/admin-queries";
 
 export const metadata: Metadata = {
-  title: "관리자 대시보드",
+  title: uiCopy.page.metadataTitle,
 };
 
 export default async function AdminDashboardPage() {
@@ -37,8 +38,8 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        title="관리자 대시보드"
-        description="공개 사이트 콘텐츠 현황과 주요 관리 페이지를 확인합니다."
+        title={uiCopy.page.title}
+        description={uiCopy.page.description}
       />
       <DashboardSummary
         contactItems={contactItems}
@@ -50,7 +51,7 @@ export default async function AdminDashboardPage() {
       />
       <div className="grid gap-5 lg:grid-cols-2">
         <RecentContentList
-          title="최근 프로젝트"
+          title={uiCopy.page.title2}
           items={projects.slice(0, 3).map((project) => ({
             title: project.title,
             description: project.summary,
@@ -58,7 +59,7 @@ export default async function AdminDashboardPage() {
           }))}
         />
         <RecentContentList
-          title="최근 공지사항"
+          title={uiCopy.page.title3}
           items={notices.slice(0, 3).map((notice) => ({
             title: notice.title,
             description: notice.summary,
@@ -68,13 +69,13 @@ export default async function AdminDashboardPage() {
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Link className={buttonClasses({ variant: "secondary" })} href="/admin/projects/new">
-          새 프로젝트
+          {uiCopy.page.link}
         </Link>
         <Link className={buttonClasses({ variant: "secondary" })} href="/admin/notices/new">
-          새 공지사항
+          {uiCopy.page.link2}
         </Link>
         <Link className={buttonClasses({ variant: "secondary" })} href="/admin/settings">
-          사이트 설정
+          {uiCopy.page.link3}
         </Link>
       </div>
     </div>

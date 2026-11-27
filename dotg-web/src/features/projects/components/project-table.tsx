@@ -1,3 +1,4 @@
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
 import Link from "next/link";
 import { AdminEmptyState } from "@/components/shared/admin-empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -13,17 +14,17 @@ type ProjectTableProps = {
 };
 
 const publicationLabels: Record<ContentStatus, string> = {
-  draft: "초안",
-  published: "공개",
-  archived: "보관",
+  draft: uiCopy.projectTable.publicationLabelsDraft,
+  published: uiCopy.projectTable.publicationLabelsPublished,
+  archived: uiCopy.projectTable.publicationLabelsArchived,
 };
 
 export function ProjectTable({ projects }: ProjectTableProps) {
   if (projects.length === 0) {
     return (
       <AdminEmptyState
-        title="등록된 프로젝트가 없습니다"
-        description="새 프로젝트를 생성하면 이 목록에서 관리할 수 있습니다."
+        title={uiCopy.projectTable.title}
+        description={uiCopy.projectTable.description}
       />
     );
   }
@@ -34,12 +35,12 @@ export function ProjectTable({ projects }: ProjectTableProps) {
         <table className="w-full min-w-[900px] text-left text-sm">
           <thead className="border-b border-border text-neutral-400">
             <tr>
-              <th className="px-4 py-3 font-medium" scope="col">프로젝트</th>
-              <th className="px-4 py-3 font-medium" scope="col">개발 상태</th>
-              <th className="px-4 py-3 font-medium" scope="col">공개 상태</th>
-              <th className="px-4 py-3 font-medium" scope="col">태그</th>
-              <th className="px-4 py-3 font-medium" scope="col">수정일</th>
-              <th className="px-4 py-3 font-medium" scope="col">관리</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.projectTable.column}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.projectTable.column2}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.projectTable.column3}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.projectTable.column4}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.projectTable.column5}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.projectTable.column6}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -52,7 +53,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   </p>
                   {project.featured ? (
                     <p className="mt-2 text-xs font-medium text-primary">
-                      대표 프로젝트
+                      {uiCopy.projectTable.description2}
                     </p>
                   ) : null}
                 </td>
@@ -78,18 +79,18 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                       className={buttonClasses({ size: "sm", variant: "secondary" })}
                       href={`/admin/projects/${project.id}/edit`}
                     >
-                      수정
+                      {uiCopy.projectTable.link}
                     </Link>
                     {project.publicationStatus === "published" ? (
                       <Link
                         className={buttonClasses({ size: "sm", variant: "ghost" })}
                         href={`/projects/${project.slug}`}
                       >
-                        공개 보기
+                        {uiCopy.projectTable.link2}
                       </Link>
                     ) : (
                       <span className="inline-flex min-h-9 items-center rounded-md px-3 text-sm text-neutral-500">
-                        공개 안 됨
+                        {uiCopy.projectTable.label}
                       </span>
                     )}
                     <ProjectDeleteForm

@@ -4,6 +4,8 @@ const target = process.argv[2];
 
 const commandSets: Record<string, string[][]> = {
   static: [
+    ["pnpm", "run", "copy:check"],
+    ["pnpm", "run", "test:copy"],
     ["pnpm", "lint"],
     ["pnpm", "exec", "tsc", "--noEmit"],
     ["pnpm", "run", "test:env"],

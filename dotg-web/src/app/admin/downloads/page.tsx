@@ -1,5 +1,8 @@
 "use client";
 
+import { adminPagesCopy as uiCopy } from "../../../content/copy/admin-pages.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
@@ -53,7 +56,7 @@ export default function AdminDownloadsPage() {
 
       setFiles((data ?? []).filter(file => file.name !== ".emptyFolderPlaceholder"));
     }).catch(() => {
-      setMessage("파일 목록을 불러오지 못했습니다.");
+      setMessage(uiCopy.downloadsPage.message);
       setFiles([]);
     }).finally(() => setLoading(false));
   }, [supabase]);
@@ -64,12 +67,12 @@ export default function AdminDownloadsPage() {
 
   async function handleUpload() {
     if (!selectedFile) {
-      setMessage("업로드할 파일을 선택해주세요.");
+      setMessage(uiCopy.downloadsPage.message2);
       return;
     }
 
     if (selectedFile.size > MAX_FILE_SIZE) {
-      setMessage("파일 크기는 100MB 이하만 업로드할 수 있습니다.");
+      setMessage(uiCopy.downloadsPage.message3);
       return;
     }
 
@@ -87,31 +90,31 @@ export default function AdminDownloadsPage() {
     if (error) {
       setMessage(
         error.message.toLowerCase().includes("already exists")
-          ? "같은 이름의 파일이 이미 존재합니다. 파일명을 바꾼 뒤 다시 업로드해주세요."
-          : `업로드에 실패했습니다: ${error.message}`,
+          ? uiCopy.downloadsPage.message4
+          : formatCopy(uiCopy.downloadsPage.message5, { errorMessage: error.message }),
       );
       setUploading(false);
       return;
     }
 
     setSelectedFile(null);
-    setMessage("업로드가 완료되었습니다.");
+    setMessage(uiCopy.downloadsPage.message6);
     setUploading(false);
     await loadFiles();
   }
 
   async function handleDelete(name: string) {
-    if (!window.confirm(`\"${name}\" 파일을 삭제할까요?`)) return;
+    if (!window.confirm(formatCopy(uiCopy.downloadsPage.text, { name: name }))) return;
 
     setMessage(null);
     const { error } = await supabase.storage.from(DOWNLOADS_BUCKET).remove([name]);
 
     if (error) {
-      setMessage(`삭제에 실패했습니다: ${error.message}`);
+      setMessage(formatCopy(uiCopy.downloadsPage.message7, { errorMessage: error.message }));
       return;
     }
 
-    setMessage("파일을 삭제했습니다.");
+    setMessage(uiCopy.downloadsPage.message8);
     await loadFiles();
   }
 
@@ -119,7 +122,7 @@ export default function AdminDownloadsPage() {
     const { data, error } = await supabase.storage.from(DOWNLOADS_BUCKET).download(name);
 
     if (error) {
-      setMessage(`다운로드에 실패했습니다: ${error.message}`);
+      setMessage(formatCopy(uiCopy.downloadsPage.message9, { errorMessage: error.message }));
       return;
     }
 
@@ -136,15 +139,15 @@ export default function AdminDownloadsPage() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8">
       <div>
-        <p className="text-sm font-medium text-primary">파일 관리</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">자료실 관리</h1>
+        <p className="text-sm font-medium text-primary">{uiCopy.downloadsPage.description}</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{uiCopy.downloadsPage.heading}</h1>
         <p className="mt-2 text-sm text-neutral-400">
-          공개 자료실에 노출할 파일을 업로드하거나 삭제할 수 있습니다.
+          {uiCopy.downloadsPage.description2}
         </p>
       </div>
 
       <section className="rounded-xl border border-border bg-surface p-5 sm:p-6">
-        <h2 className="text-lg font-semibold">새 파일 업로드</h2>
+        <h2 className="text-lg font-semibold">{uiCopy.downloadsPage.heading2}</h2>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <input
             className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-sm file:font-medium file:text-primary-foreground"
@@ -157,10 +160,10 @@ export default function AdminDownloadsPage() {
             onClick={() => void handleUpload()}
             type="button"
           >
-            {uploading ? "업로드 중..." : "업로드"}
+            {uploading ? uiCopy.downloadsPage.text2 : uiCopy.downloadsPage.text3}
           </button>
         </div>
-        <p className="mt-3 text-xs text-neutral-400">최대 파일 크기: 100MB</p>
+        <p className="mt-3 text-xs text-neutral-400">{uiCopy.downloadsPage.description3}</p>
       </section>
 
       {message ? (
@@ -169,29 +172,29 @@ export default function AdminDownloadsPage() {
 
       <section className="overflow-hidden rounded-xl border border-border bg-surface">
         <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
-          <h2 className="text-lg font-semibold">업로드된 파일</h2>
+          <h2 className="text-lg font-semibold">{uiCopy.downloadsPage.heading3}</h2>
           <button
             className="rounded-md border border-border px-3 py-2 text-sm hover:bg-background"
             onClick={() => { setLoading(true); setMessage(null); void loadFiles(); }}
             type="button"
           >
-            새로고침
+            {uiCopy.downloadsPage.button}
           </button>
         </div>
 
         {loading ? (
-          <p className="px-6 py-10 text-sm text-neutral-400">파일 목록을 불러오는 중...</p>
+          <p className="px-6 py-10 text-sm text-neutral-400">{uiCopy.downloadsPage.description4}</p>
         ) : files.length === 0 ? (
-          <p className="px-6 py-10 text-sm text-neutral-400">업로드된 파일이 없습니다.</p>
+          <p className="px-6 py-10 text-sm text-neutral-400">{uiCopy.downloadsPage.description5}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="bg-background text-xs text-neutral-400">
                 <tr>
-                  <th className="px-6 py-3 font-medium">파일명</th>
-                  <th className="px-6 py-3 font-medium">크기</th>
-                  <th className="px-6 py-3 font-medium">업로드 시각</th>
-                  <th className="px-6 py-3 text-right font-medium">관리</th>
+                  <th className="px-6 py-3 font-medium">{uiCopy.downloadsPage.column}</th>
+                  <th className="px-6 py-3 font-medium">{uiCopy.downloadsPage.column2}</th>
+                  <th className="px-6 py-3 font-medium">{uiCopy.downloadsPage.column3}</th>
+                  <th className="px-6 py-3 text-right font-medium">{uiCopy.downloadsPage.column4}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -207,14 +210,14 @@ export default function AdminDownloadsPage() {
                           onClick={() => void handleDownload(file.name)}
                           type="button"
                         >
-                          다운로드
+                          {uiCopy.downloadsPage.button2}
                         </button>
                         <button
                           className="rounded-md border border-red-500/40 px-3 py-2 text-xs text-red-400 hover:bg-red-500/10"
                           onClick={() => void handleDelete(file.name)}
                           type="button"
                         >
-                          삭제
+                          {uiCopy.downloadsPage.button3}
                         </button>
                       </div>
                     </td>

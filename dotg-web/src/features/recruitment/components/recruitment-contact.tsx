@@ -1,3 +1,4 @@
+import { recruitmentCopy as uiCopy } from "../../../content/copy/recruitment.ts";
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,7 +23,7 @@ export function RecruitmentContact({ recruitment }: RecruitmentContactProps) {
           <Card>
             <CardContent className="space-y-3 p-6 sm:p-8">
               <h2 className="text-2xl font-semibold tracking-normal">
-                모집 문의
+                {uiCopy.recruitmentContact.heading}
               </h2>
               <p className="text-sm text-neutral-500">{contact.label}</p>
               {contact.href ? (
@@ -33,7 +34,7 @@ export function RecruitmentContact({ recruitment }: RecruitmentContactProps) {
                   target={isExternalHref(contact.href) ? "_blank" : undefined}
                 >
                   {contact.value}
-                  {isExternalHref(contact.href) ? " 새 탭에서 열기" : ""}
+                  {isExternalHref(contact.href) ? uiCopy.recruitmentContact.text : ""}
                 </a>
               ) : (
                 <p className="text-sm font-semibold">{contact.value}</p>
@@ -51,24 +52,23 @@ export function RecruitmentContact({ recruitment }: RecruitmentContactProps) {
         <Card>
           <CardContent className="space-y-4 p-6 sm:p-8">
             <h2 className="text-2xl font-semibold tracking-normal">
-              더 확인할 곳
+              {uiCopy.recruitmentContact.heading2}
             </h2>
             <p className="text-sm leading-7 text-neutral-600 dark:text-neutral-300">
-              모집 문의 채널이 확정되기 전까지는 연락처와 공지사항 페이지에서
-              최신 안내를 확인해 주세요.
+              {uiCopy.recruitmentContact.description}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 className={buttonClasses({ variant: "secondary" })}
                 href="/contact"
               >
-                연락처 보기
+                {uiCopy.recruitmentContact.link}
               </Link>
               <Link
                 className={buttonClasses({ variant: "secondary" })}
                 href="/notices"
               >
-                공지사항 보기
+                {uiCopy.recruitmentContact.link2}
               </Link>
             </div>
           </CardContent>

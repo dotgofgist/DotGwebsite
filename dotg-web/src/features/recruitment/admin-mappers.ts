@@ -1,3 +1,4 @@
+import { recruitmentCopy as uiCopy } from "../../content/copy/recruitment.ts";
 import type { Database } from "@/lib/supabase/database.types";
 import type { AdminRecruitment, Recruitment } from "./types";
 
@@ -41,7 +42,7 @@ function mapBaseRecruitment(row: RecruitmentRowWithSteps): Recruitment {
   const contact =
     row.contact_label || row.contact_value
       ? {
-          label: row.contact_label ?? "문의",
+          label: row.contact_label ?? uiCopy.adminMappers.contactLabel,
           value: row.contact_value ?? "",
           href: row.contact_href ?? undefined,
         }

@@ -1,5 +1,7 @@
 "use client";
 
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
+
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +14,7 @@ export function SettingsSubmitButton({ label }: SettingsSubmitButtonProps) {
 
   return (
     <Button aria-disabled={pending} disabled={pending} type="submit">
-      {pending ? "Saving..." : label}
+      {pending ? uiCopy.settingsSubmitButton.text : label}
     </Button>
   );
 }

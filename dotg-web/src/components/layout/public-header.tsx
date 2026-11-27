@@ -1,3 +1,5 @@
+import { layoutCopy as uiCopy } from "../../content/copy/layout.ts";
+import { formatCopy } from "../../content/copy/format.ts";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
@@ -13,12 +15,12 @@ export async function PublicHeader() {
       <Container><AccountMenu /></Container>
       <Container className="relative flex min-h-16 items-center justify-between gap-3 py-3">
         <Link
-          aria-label={`${siteSettings.name} 홈으로 이동`}
+          aria-label={formatCopy(uiCopy.publicHeader.ariaLabel, { siteSettingsName: siteSettings.name })}
           className="inline-flex min-h-10 min-w-0 items-center gap-2 rounded-md text-xl font-semibold tracking-normal"
           href="/"
         >
           <Image
-            alt={`${siteSettings.name} logo`}
+            alt={formatCopy(uiCopy.publicHeader.alt, { siteSettingsName: siteSettings.name })}
             className="h-11 w-11 object-contain"
             height={44}
             priority

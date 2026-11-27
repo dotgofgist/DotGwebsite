@@ -1,3 +1,4 @@
+import { publicPagesCopy as uiCopy } from "../content/copy/public-pages.ts";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
@@ -28,10 +29,10 @@ export default function OpenGraphImage() {
             {siteConfig.name}
           </div>
           <div style={{ fontSize: 82, fontWeight: 800, lineHeight: 1 }}>
-            Game Creation Club
+            {uiCopy.siteOpengraphImage.div}
           </div>
           <div style={{ color: "#d1d5db", fontSize: 34, lineHeight: 1.35 }}>
-            Projects, notices, recruitment, and club activity.
+            {uiCopy.siteOpengraphImage.div2}
           </div>
         </div>
       </div>

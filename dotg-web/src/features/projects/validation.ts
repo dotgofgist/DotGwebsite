@@ -1,3 +1,4 @@
+import { projectsCopy as uiCopy } from "../../content/copy/projects.ts";
 import { parseProjectTrailerUrl } from "./trailer.ts";
 import type {
   ContentStatus,
@@ -173,36 +174,36 @@ export function validateProjectFormData(formData: FormData):
   const sortOrder = Number.parseInt(sortOrderRaw || "0", 10);
   const fieldErrors: NonNullable<ProjectActionState["fieldErrors"]> = {};
 
-  if (id && !uuidPattern.test(id)) fieldErrors.slug = "Invalid project id.";
-  if (id && !updatedAt) fieldErrors.updatedAt = "Refresh this project before saving again.";
-  if (!title || title.length > 120) fieldErrors.title = "Title must be 1-120 characters.";
+  if (id && !uuidPattern.test(id)) fieldErrors.slug = uiCopy.validation.slugError;
+  if (id && !updatedAt) fieldErrors.updatedAt = uiCopy.validation.updatedAtError;
+  if (!title || title.length > 120) fieldErrors.title = uiCopy.validation.titleError;
   if (!slugPattern.test(slug) || slug.length > 120) {
-    fieldErrors.slug = "Slug must use lowercase letters, numbers, and single hyphens.";
+    fieldErrors.slug = uiCopy.validation.slugError2;
   }
-  if (!summary || summary.length > 300) fieldErrors.summary = "Summary must be 1-300 characters.";
+  if (!summary || summary.length > 300) fieldErrors.summary = uiCopy.validation.summaryError;
   if (!description || description.length > 5000) {
-    fieldErrors.description = "Description must be 1-5000 characters.";
+    fieldErrors.description = uiCopy.validation.descriptionError;
   }
-  if (!projectStatuses.has(status)) fieldErrors.status = "Choose a valid project status.";
+  if (!projectStatuses.has(status)) fieldErrors.status = uiCopy.validation.statusError;
   if (trailerUrl && !trailer) {
-    fieldErrors.trailerUrl = "YouTube 영상 링크 또는 HTTPS로 시작하는 MP4·WebM 영상 주소를 입력해 주세요.";
+    fieldErrors.trailerUrl = uiCopy.validation.trailerUrlError;
   }
   if (!contentStatuses.has(publicationStatus)) {
-    fieldErrors.publicationStatus = "Choose a valid publication status.";
+    fieldErrors.publicationStatus = uiCopy.validation.publicationStatusError;
   }
   if (!Number.isInteger(sortOrder) || sortOrder < 0) {
-    fieldErrors.sortOrder = "Sort order must be a non-negative integer.";
+    fieldErrors.sortOrder = uiCopy.validation.sortOrderError;
   }
-  if (startedAt && !isRealDate(startedAt)) fieldErrors.startedAt = "Use YYYY-MM-DD.";
-  if (releasedAt && !isRealDate(releasedAt)) fieldErrors.releasedAt = "Use YYYY-MM-DD.";
+  if (startedAt && !isRealDate(startedAt)) fieldErrors.startedAt = uiCopy.validation.startedAtError;
+  if (releasedAt && !isRealDate(releasedAt)) fieldErrors.releasedAt = uiCopy.validation.releasedAtError;
   if (startedAt && releasedAt && releasedAt < startedAt) {
-    fieldErrors.releasedAt = "Release date cannot be earlier than start date.";
+    fieldErrors.releasedAt = uiCopy.validation.releasedAtError2;
   }
   if (tags.some((tag) => tag.length > 30)) {
-    fieldErrors.tags = "Each tag must be 30 characters or shorter.";
+    fieldErrors.tags = uiCopy.validation.tagsError;
   }
   if (members.length > 20 || members.some((member) => !member.name || !member.role)) {
-    fieldErrors.members = "Enter members as name|role, one per line.";
+    fieldErrors.members = uiCopy.validation.membersError;
   }
   if (
     links.length > 12 ||
@@ -214,7 +215,7 @@ export function validateProjectFormData(formData: FormData):
         !isSafeProjectUrl(link.href),
     )
   ) {
-    fieldErrors.links = "Enter links as type|label|https://url, one per line.";
+    fieldErrors.links = uiCopy.validation.linksError;
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -222,7 +223,7 @@ export function validateProjectFormData(formData: FormData):
       ok: false,
       state: {
         status: "error",
-        message: "Check the project form fields.",
+        message: uiCopy.validation.stateMessage,
         fieldErrors,
       },
     };

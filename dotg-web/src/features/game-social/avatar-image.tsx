@@ -1,4 +1,8 @@
 "use client";
+
+import { gameSocialCopy as uiCopy } from "../../content/copy/game-social.ts";
+import { formatCopy } from "../../content/copy/format.ts";
+
 import Image from "next/image";
 import { useState } from "react";
 import { getSupabasePublicEnv } from "@/lib/supabase/env";
@@ -13,7 +17,7 @@ export function PlayerAvatar({ name, color, path, large = false, preview }: {
   const source = preview || (path && env ? `${env.url}/storage/v1/object/public/${PLAYER_AVATAR_BUCKET}/${path}` : "");
   return <span className={`${styles.avatar} ${large ? styles.avatarLarge : ""}`} data-color={color}>
     {source && failed !== source
-      ? <Image src={source} alt={`${name || "내"} 프로필 사진`} width={large ? 96 : 42} height={large ? 96 : 42} unoptimized onError={() => setFailed(source)} />
-      : <span aria-label={`${name || "내"} 기본 프로필`}>{[...(name || "D")][0]}</span>}
+      ? <Image src={source} alt={formatCopy(uiCopy.avatarImage.alt, { value1: name || uiCopy.avatarImage.alt2 })} width={large ? 96 : 42} height={large ? 96 : 42} unoptimized onError={() => setFailed(source)} />
+      : <span aria-label={formatCopy(uiCopy.avatarImage.ariaLabel, { value1: name || uiCopy.avatarImage.ariaLabel2 })}>{[...(name || "D")][0]}</span>}
   </span>;
 }

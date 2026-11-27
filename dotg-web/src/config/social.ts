@@ -1,3 +1,4 @@
+import { configCopy as uiCopy } from "../content/copy/config.ts";
 export type SocialLink = {
   name: string;
   label: string;
@@ -7,27 +8,27 @@ export type SocialLink = {
 
 export const socialLinks: SocialLink[] = [
   {
-    name: "GitHub",
-    label: "GitHub",
+    name: uiCopy.social.socialLinks1Name,
+    label: uiCopy.social.socialLinks1Label,
     href: "#",
-    description: "프로젝트 저장소와 개발 기록",
+    description: uiCopy.social.socialLinks1Description,
   },
   {
-    name: "Instagram",
-    label: "Instagram",
+    name: uiCopy.social.socialLinks2Name,
+    label: uiCopy.social.socialLinks2Label,
     href: "#",
-    description: "활동 사진과 짧은 소식",
+    description: uiCopy.social.socialLinks2Description,
   },
   {
-    name: "YouTube",
-    label: "YouTube",
+    name: uiCopy.social.socialLinks3Name,
+    label: uiCopy.social.socialLinks3Label,
     href: "#",
-    description: "발표 영상과 제작 기록",
+    description: uiCopy.social.socialLinks3Description,
   },
   {
-    name: "Discord",
-    label: "Discord",
+    name: uiCopy.social.socialLinks4Name,
+    label: uiCopy.social.socialLinks4Label,
     href: "#",
-    description: "커뮤니티와 프로젝트 소통 공간",
+    description: uiCopy.social.socialLinks4Description,
   },
 ];

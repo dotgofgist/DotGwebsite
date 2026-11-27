@@ -1,18 +1,19 @@
+import { recruitmentCopy as uiCopy } from "../../../content/copy/recruitment.ts";
 import { Badge } from "@/components/ui/badge";
 import type { RecruitmentStatus as RecruitmentStatusValue } from "../types";
 
 const statusLabels: Record<RecruitmentStatusValue, string> = {
-  upcoming: "모집 예정",
-  open: "모집 중",
-  closed: "모집 마감",
-  always: "상시 모집",
+  upcoming: uiCopy.recruitmentStatus.statusLabelsUpcoming,
+  open: uiCopy.recruitmentStatus.statusLabelsOpen,
+  closed: uiCopy.recruitmentStatus.statusLabelsClosed,
+  always: uiCopy.recruitmentStatus.statusLabelsAlways,
 };
 
 const statusDescriptions: Record<RecruitmentStatusValue, string> = {
-  upcoming: "현재 모집 일정을 준비하고 있습니다.",
-  open: "현재 지원을 받고 있습니다.",
-  closed: "현재 모집이 마감되었습니다.",
-  always: "정해진 기간 없이 지원 안내를 확인할 수 있습니다.",
+  upcoming: uiCopy.recruitmentStatus.statusDescriptionsUpcoming,
+  open: uiCopy.recruitmentStatus.statusDescriptionsOpen,
+  closed: uiCopy.recruitmentStatus.statusDescriptionsClosed,
+  always: uiCopy.recruitmentStatus.statusDescriptionsAlways,
 };
 
 const statusTones: Record<

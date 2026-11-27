@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../../../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -12,7 +13,7 @@ type EditContactItemPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "연락처 수정",
+  title: uiCopy.settingsContactsIdEditPage.metadataTitle,
 };
 
 export default async function EditContactItemPage({
@@ -28,11 +29,11 @@ export default async function EditContactItemPage({
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        title="연락처 수정"
-        description="공개 노출 여부와 정렬 순서를 함께 관리합니다."
+        title={uiCopy.settingsContactsIdEditPage.title}
+        description={uiCopy.settingsContactsIdEditPage.description}
         action={
           <Link className={buttonClasses({ variant: "secondary" })} href="/admin/settings">
-            설정으로
+            {uiCopy.settingsContactsIdEditPage.link}
           </Link>
         }
       />

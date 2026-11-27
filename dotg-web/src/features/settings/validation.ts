@@ -1,3 +1,4 @@
+import { settingsCopy as uiCopy } from "../../content/copy/settings.ts";
 export type SiteSettingsActionState = {
   status: "idle" | "error";
   message?: string;
@@ -112,23 +113,23 @@ export function validateSiteSettingsFormData(formData: FormData):
   const fieldErrors: NonNullable<SiteSettingsActionState["fieldErrors"]> = {};
 
   if (!updatedAt) {
-    fieldErrors.updatedAt = "Refresh site settings before saving again.";
+    fieldErrors.updatedAt = uiCopy.validation.updatedAtError;
   }
   if (!name || name.length > 80 || !isPlainText(name)) {
-    fieldErrors.name = "사이트 이름은 1~80자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.name = uiCopy.validation.nameError;
   }
   if (!title || title.length > 120 || !isPlainText(title)) {
-    fieldErrors.title = "사이트 제목은 1~120자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.title = uiCopy.validation.titleError;
   }
   if (!description || description.length > 1000 || !isPlainText(description)) {
-    fieldErrors.description = "사이트 설명은 1~1000자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.description = uiCopy.validation.descriptionError;
   }
   if (
     !shortDescription ||
     shortDescription.length > 300 ||
     !isPlainText(shortDescription)
   ) {
-    fieldErrors.shortDescription = "짧은 소개는 1~300자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.shortDescription = uiCopy.validation.shortDescriptionError;
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -136,7 +137,7 @@ export function validateSiteSettingsFormData(formData: FormData):
       ok: false,
       state: {
         status: "error",
-        message: "사이트 설정 입력값을 확인해 주세요.",
+        message: uiCopy.validation.stateMessage,
         fieldErrors,
       },
     };
@@ -158,22 +159,22 @@ export function validateContactItemFormData(formData: FormData):
   const fieldErrors: NonNullable<ContactItemActionState["fieldErrors"]> = {};
 
   if (id && !uuidPattern.test(id)) {
-    fieldErrors.label = "연락처 id가 올바르지 않습니다.";
+    fieldErrors.label = uiCopy.validation.labelError;
   }
   if (!label || label.length > 80 || !isPlainText(label)) {
-    fieldErrors.label = "라벨은 1~80자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.label = uiCopy.validation.labelError2;
   }
   if (!value || value.length > 160 || !isPlainText(value)) {
-    fieldErrors.value = "표시 값은 1~160자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.value = uiCopy.validation.valueError;
   }
   if (href && !isSafeUrl(href)) {
-    fieldErrors.href = "링크는 http, https, mailto 주소만 사용할 수 있습니다.";
+    fieldErrors.href = uiCopy.validation.hrefError;
   }
   if (description.length > 300 || !isPlainText(description)) {
-    fieldErrors.description = "설명은 300자 이하의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.description = uiCopy.validation.descriptionError2;
   }
   if (!Number.isInteger(sortOrder) || sortOrder < 0) {
-    fieldErrors.sortOrder = "정렬 순서는 0 이상의 숫자여야 합니다.";
+    fieldErrors.sortOrder = uiCopy.validation.sortOrderError;
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -181,7 +182,7 @@ export function validateContactItemFormData(formData: FormData):
       ok: false,
       state: {
         status: "error",
-        message: "연락처 입력값을 확인해 주세요.",
+        message: uiCopy.validation.stateMessage2,
         fieldErrors,
       },
     };
@@ -214,25 +215,25 @@ export function validateSocialLinkFormData(formData: FormData):
   const fieldErrors: NonNullable<SocialLinkActionState["fieldErrors"]> = {};
 
   if (id && !uuidPattern.test(id)) {
-    fieldErrors.platform = "SNS 링크 id가 올바르지 않습니다.";
+    fieldErrors.platform = uiCopy.validation.platformError;
   }
   if (!platformPattern.test(platform)) {
-    fieldErrors.platform = "플랫폼은 영문 소문자, 숫자, 하이픈으로 입력해 주세요.";
+    fieldErrors.platform = uiCopy.validation.platformError2;
   }
   if (!label || label.length > 80 || !isPlainText(label)) {
-    fieldErrors.label = "표시 라벨은 1~80자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.label = uiCopy.validation.labelError3;
   }
   if (url && !isSafeHttpUrl(url)) {
-    fieldErrors.url = "SNS URL은 http 또는 https 주소만 사용할 수 있습니다.";
+    fieldErrors.url = uiCopy.validation.urlError;
   }
   if (isActive && !url) {
-    fieldErrors.url = "활성 SNS 링크에는 URL이 필요합니다.";
+    fieldErrors.url = uiCopy.validation.urlError2;
   }
   if (description.length > 300 || !isPlainText(description)) {
-    fieldErrors.description = "설명은 300자 이하의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.description = uiCopy.validation.descriptionError3;
   }
   if (!Number.isInteger(sortOrder) || sortOrder < 0) {
-    fieldErrors.sortOrder = "정렬 순서는 0 이상의 숫자여야 합니다.";
+    fieldErrors.sortOrder = uiCopy.validation.sortOrderError2;
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -240,7 +241,7 @@ export function validateSocialLinkFormData(formData: FormData):
       ok: false,
       state: {
         status: "error",
-        message: "SNS 링크 입력값을 확인해 주세요.",
+        message: uiCopy.validation.stateMessage3,
         fieldErrors,
       },
     };

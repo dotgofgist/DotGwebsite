@@ -1,5 +1,7 @@
 "use server";
 
+import { noticesCopy as uiCopy } from "../../content/copy/notices.ts";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireContentManager } from "@/features/auth/server";
@@ -68,9 +70,9 @@ export async function createNoticeAction(
       status: "error",
       message:
         error.code === "23505"
-          ? "이미 사용 중인 slug입니다."
-          : "공지사항을 생성하지 못했습니다.",
-      fieldErrors: error.code === "23505" ? { slug: "이미 사용 중인 slug입니다." } : undefined,
+          ? uiCopy.actions.message
+          : uiCopy.actions.message2,
+      fieldErrors: error.code === "23505" ? { slug: uiCopy.actions.fieldErrorsSlug } : undefined,
     };
   }
 
@@ -91,7 +93,7 @@ export async function updateNoticeAction(
   const id = validation.values.id;
 
   if (!id) {
-    return { status: "error", message: "공지사항 id가 없습니다." };
+    return { status: "error", message: uiCopy.actions.message3 };
   }
 
   const existing = await supabase
@@ -101,11 +103,11 @@ export async function updateNoticeAction(
     .maybeSingle();
 
   if (existing.error) {
-    return { status: "error", message: "공지사항을 불러오지 못했습니다." };
+    return { status: "error", message: uiCopy.actions.message4 };
   }
 
   if (!existing.data) {
-    return { status: "error", message: "공지사항을 찾을 수 없습니다." };
+    return { status: "error", message: uiCopy.actions.message5 };
   }
 
   const { data, error } = await supabase
@@ -127,16 +129,16 @@ export async function updateNoticeAction(
       status: "error",
       message:
         error.code === "23505"
-          ? "이미 사용 중인 slug입니다."
-          : "공지사항을 저장하지 못했습니다.",
-      fieldErrors: error.code === "23505" ? { slug: "이미 사용 중인 slug입니다." } : undefined,
+          ? uiCopy.actions.message6
+          : uiCopy.actions.message7,
+      fieldErrors: error.code === "23505" ? { slug: uiCopy.actions.fieldErrorsSlug2 } : undefined,
     };
   }
 
   if (!data) {
     return {
       status: "error",
-      message: "Another admin saved this notice first. Refresh and try again.",
+      message: uiCopy.actions.message8,
     };
   }
 

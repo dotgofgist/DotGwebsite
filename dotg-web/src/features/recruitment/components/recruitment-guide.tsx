@@ -1,3 +1,4 @@
+import { recruitmentCopy as uiCopy } from "../../../content/copy/recruitment.ts";
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import type { Recruitment } from "../types";
@@ -7,9 +8,9 @@ type RecruitmentGuideProps = {
 };
 
 const guideSections = [
-  { key: "target", title: "모집 대상" },
-  { key: "qualifications", title: "지원 자격" },
-  { key: "activities", title: "주요 활동" },
+  { key: "target", title: uiCopy.recruitmentGuide.guideSections1Title },
+  { key: "qualifications", title: uiCopy.recruitmentGuide.guideSections2Title },
+  { key: "activities", title: uiCopy.recruitmentGuide.guideSections3Title },
 ] as const;
 
 export function RecruitmentGuide({ recruitment }: RecruitmentGuideProps) {

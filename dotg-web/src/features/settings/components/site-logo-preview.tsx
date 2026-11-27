@@ -1,3 +1,4 @@
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
 import Image from "next/image";
 import type { AdminSiteSettings } from "../types";
 
@@ -22,7 +23,7 @@ export function SiteLogoPreview({ settings }: SiteLogoPreviewProps) {
 
   return (
     <div className="flex min-h-24 items-center rounded-md border border-border bg-background p-4 text-sm text-neutral-500">
-      등록된 로고 이미지가 없습니다. 공개 Header에는 텍스트 로고가 표시됩니다.
+      {uiCopy.siteLogoPreview.div}
     </div>
   );
 }

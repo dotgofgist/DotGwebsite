@@ -1,3 +1,4 @@
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
 import Image from "next/image";
 import type { AdminSiteSettings } from "../types";
 
@@ -24,7 +25,7 @@ export function SiteHeroImagePreview({ settings }: SiteHeroImagePreviewProps) {
 
   return (
     <div className="flex aspect-video items-center justify-center rounded-md border border-border bg-background text-sm text-neutral-500">
-      등록된 Hero 이미지가 없습니다. 공개 메인에는 기본 배경이 표시됩니다.
+      {uiCopy.siteHeroImagePreview.div}
     </div>
   );
 }

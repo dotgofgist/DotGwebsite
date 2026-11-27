@@ -1,5 +1,7 @@
 "use client";
 
+import { noticesCopy as uiCopy } from "../../../content/copy/notices.ts";
+
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +14,7 @@ export function NoticeSubmitButton({ label }: NoticeSubmitButtonProps) {
 
   return (
     <Button aria-disabled={pending} disabled={pending} type="submit">
-      {pending ? "Saving..." : label}
+      {pending ? uiCopy.noticeSubmitButton.text : label}
     </Button>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
+
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
@@ -31,9 +33,9 @@ export function SiteHeroImageForm({ settings }: SiteHeroImageFormProps) {
   return (
     <section className="grid gap-5 rounded-lg border border-border bg-surface p-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-normal">Hero 이미지</h2>
+        <h2 className="text-xl font-semibold tracking-normal">{uiCopy.siteHeroImageForm.heading}</h2>
         <p className="mt-1 text-sm leading-6 text-neutral-500">
-          JPEG, PNG, WebP 이미지를 8MB 이하로 업로드할 수 있습니다.
+          {uiCopy.siteHeroImageForm.description}
         </p>
       </div>
       <SiteHeroImagePreview settings={settings} />
@@ -46,7 +48,7 @@ export function SiteHeroImageForm({ settings }: SiteHeroImageFormProps) {
             {state.message}
           </p>
         ) : null}
-        <FormField htmlFor="site-hero-image" label="Hero 이미지 파일" required>
+        <FormField htmlFor="site-hero-image" label={uiCopy.siteHeroImageForm.siteHeroImageLabel} required>
           <Input
             accept="image/jpeg,image/png,image/webp"
             aria-invalid={Boolean(state.message)}
@@ -56,15 +58,15 @@ export function SiteHeroImageForm({ settings }: SiteHeroImageFormProps) {
             type="file"
           />
         </FormField>
-        <SiteImageSubmitButton label="Hero 이미지 저장" />
+        <SiteImageSubmitButton label={uiCopy.siteHeroImageForm.label} />
       </form>
       {settings.heroImagePath ? (
         <form action={removeSiteHeroImageAction} className="space-y-3">
           {confirmingRemove ? (
             <div className="rounded-md border border-border bg-background p-3 text-sm leading-6">
-              <p className="font-semibold">Hero 이미지를 제거할까요?</p>
+              <p className="font-semibold">{uiCopy.siteHeroImageForm.description2}</p>
               <p className="text-neutral-500">
-                메인 Hero에는 기본 배경 fallback이 표시됩니다.
+                {uiCopy.siteHeroImageForm.description3}
               </p>
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <Button
@@ -72,10 +74,10 @@ export function SiteHeroImageForm({ settings }: SiteHeroImageFormProps) {
                   type="button"
                   variant="secondary"
                 >
-                  취소
+                  {uiCopy.siteHeroImageForm.button}
                 </Button>
-                <Button aria-label="Hero 이미지 제거" type="submit" variant="danger">
-                  제거
+                <Button aria-label={uiCopy.siteHeroImageForm.ariaLabel} type="submit" variant="danger">
+                  {uiCopy.siteHeroImageForm.button2}
                 </Button>
               </div>
             </div>
@@ -85,7 +87,7 @@ export function SiteHeroImageForm({ settings }: SiteHeroImageFormProps) {
               type="button"
               variant="danger"
             >
-              Hero 이미지 제거
+              {uiCopy.siteHeroImageForm.button3}
             </Button>
           )}
         </form>

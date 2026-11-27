@@ -1,3 +1,5 @@
+import { adminPagesCopy as uiCopy } from "../../../../../../content/copy/admin-pages.ts";
+import { formatCopy } from "../../../../../../content/copy/format.ts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AdminPageHeader } from "@/components/shared/admin-page-header";
@@ -11,7 +13,7 @@ type EditNoticePageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "공지사항 수정",
+  title: uiCopy.noticesIdEditPage.metadataTitle,
 };
 
 export default async function EditNoticePage({
@@ -27,8 +29,8 @@ export default async function EditNoticePage({
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        description={`"${notice.title}" 공지사항을 수정합니다.`}
-        title="공지사항 수정"
+        description={formatCopy(uiCopy.noticesIdEditPage.description, { noticeTitle: notice.title })}
+        title={uiCopy.noticesIdEditPage.title}
       />
       <NoticeForm initialNotice={notice} mode="edit" />
     </div>

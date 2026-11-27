@@ -1,3 +1,4 @@
+import { noticesCopy as uiCopy } from "../../../content/copy/notices.ts";
 import { Badge } from "@/components/ui/badge";
 
 type NoticePinnedBadgeProps = {
@@ -9,5 +10,5 @@ export function NoticePinnedBadge({ pinned }: NoticePinnedBadgeProps) {
     return null;
   }
 
-  return <Badge tone="primary">고정</Badge>;
+  return <Badge tone="primary">{uiCopy.noticePinnedBadge.badge}</Badge>;
 }

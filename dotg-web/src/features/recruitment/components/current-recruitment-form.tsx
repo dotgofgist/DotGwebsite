@@ -1,3 +1,5 @@
+import { recruitmentCopy as uiCopy } from "../../../content/copy/recruitment.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
 import { Button } from "@/components/ui/button";
 import {
   archiveRecruitmentAction,
@@ -18,7 +20,7 @@ export function CurrentRecruitmentForm({
       <form action={archiveRecruitmentAction}>
         <input name="id" type="hidden" value={recruitment.id} />
         <Button disabled type="submit" variant="secondary">
-          보관됨
+          {uiCopy.currentRecruitmentForm.button}
         </Button>
       </form>
     );
@@ -30,33 +32,33 @@ export function CurrentRecruitmentForm({
         <form action={unsetCurrentRecruitmentAction}>
           <input name="id" type="hidden" value={recruitment.id} />
           <Button
-            aria-label={`${recruitment.title} 현재 모집 지정 해제`}
+            aria-label={formatCopy(uiCopy.currentRecruitmentForm.ariaLabel, { recruitmentTitle: recruitment.title })}
             type="submit"
             variant="secondary"
           >
-            현재 해제
+            {uiCopy.currentRecruitmentForm.button2}
           </Button>
         </form>
       ) : (
         <form action={setCurrentRecruitmentAction}>
           <input name="id" type="hidden" value={recruitment.id} />
           <Button
-            aria-label={`${recruitment.title} 현재 모집으로 지정`}
+            aria-label={formatCopy(uiCopy.currentRecruitmentForm.ariaLabel2, { recruitmentTitle: recruitment.title })}
             type="submit"
             variant="secondary"
           >
-            현재 지정
+            {uiCopy.currentRecruitmentForm.button3}
           </Button>
         </form>
       )}
       <form action={archiveRecruitmentAction}>
         <input name="id" type="hidden" value={recruitment.id} />
         <Button
-          aria-label={`${recruitment.title} 보관 상태로 전환`}
+          aria-label={formatCopy(uiCopy.currentRecruitmentForm.ariaLabel3, { recruitmentTitle: recruitment.title })}
           type="submit"
           variant="secondary"
         >
-          보관
+          {uiCopy.currentRecruitmentForm.button4}
         </Button>
       </form>
     </div>

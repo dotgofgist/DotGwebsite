@@ -1,9 +1,12 @@
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import type { MemberProfile } from "@/features/profiles/types";
 import type { Project } from "../types";
 import { parseProjectTrailerUrl } from "../trailer";
 import { ProjectDownload } from "./project-download";
@@ -13,6 +16,7 @@ import { ProjectTrailer } from "./project-trailer";
 
 type ProjectDetailProps = {
   project: Project;
+  profiles: MemberProfile[];
 };
 
 function formatDate(value: string): string | undefined {
@@ -28,11 +32,11 @@ function formatDate(value: string): string | undefined {
   }).format(date);
 }
 
-function ProjectHeroImage({ project }: ProjectDetailProps) {
+function ProjectHeroImage({ project }: Pick<ProjectDetailProps, "project">) {
   if (project.thumbnailUrl) {
     return (
       <Image
-        alt={`${project.title} 대표 이미지`}
+        alt={formatCopy(uiCopy.projectDetail.alt, { projectTitle: project.title })}
         className="h-full w-full rounded-md object-cover"
         height={720}
         priority
@@ -54,7 +58,7 @@ function ProjectHeroImage({ project }: ProjectDetailProps) {
   );
 }
 
-export function ProjectDetail({ project }: ProjectDetailProps) {
+export function ProjectDetail({ project, profiles }: ProjectDetailProps) {
   const startedAt = project.startedAt ? formatDate(project.startedAt) : undefined;
   const releasedAt = project.releasedAt
     ? formatDate(project.releasedAt)
@@ -67,7 +71,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-3">
               <ProjectStatusBadge status={project.status} />
-              {project.featured ? <Badge tone="primary">대표 프로젝트</Badge> : null}
+              {project.featured ? <Badge tone="primary">{uiCopy.projectDetail.badge}</Badge> : null}
             </div>
             <div className="space-y-4">
               <h1 className="text-4xl font-semibold tracking-normal sm:text-5xl">
@@ -78,7 +82,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               </p>
             </div>
             {project.tags.length > 0 ? (
-              <ul className="flex flex-wrap gap-2" aria-label="프로젝트 태그">
+              <ul className="flex flex-wrap gap-2" aria-label={uiCopy.projectDetail.ariaLabel}>
                 {project.tags.map((tag) => (
                   <li key={tag}>
                     <Badge>{tag}</Badge>
@@ -92,7 +96,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 className={buttonClasses({ variant: "secondary", size: "lg" })}
                 href="/projects"
               >
-                프로젝트 목록으로 돌아가기
+                {uiCopy.projectDetail.link}
               </Link>
             </div>
           </div>
@@ -106,7 +110,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         <div className="space-y-8">
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold tracking-normal">
-              프로젝트 소개
+              {uiCopy.projectDetail.heading}
             </h2>
             <p className="whitespace-pre-line text-sm leading-7 text-neutral-600 dark:text-neutral-300">
               {project.description}
@@ -116,7 +120,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           {project.trailerUrl && parseProjectTrailerUrl(project.trailerUrl) ? (
             <section aria-labelledby="project-trailer-heading" className="space-y-4">
               <h2 className="text-2xl font-semibold tracking-normal" id="project-trailer-heading">
-                트레일러
+                {uiCopy.projectDetail.heading2}
               </h2>
               <ProjectTrailer url={project.trailerUrl} title={project.title} poster={project.thumbnailUrl} />
             </section>
@@ -125,20 +129,40 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           {project.members.length > 0 ? (
             <section className="space-y-4">
               <h2 className="text-2xl font-semibold tracking-normal">
-                참여 구성원
+                {uiCopy.projectDetail.heading3}
               </h2>
               <ul className="grid gap-3 sm:grid-cols-2">
-                {project.members.map((member) => (
-                  <li
-                    className="rounded-lg border border-border bg-surface p-4"
-                    key={`${member.name}-${member.role}`}
-                  >
-                    <p className="font-semibold">{member.name}</p>
-                    <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">
-                      {member.role}
-                    </p>
-                  </li>
-                ))}
+                {project.members.map((member) => {
+                  const matches = profiles.filter(
+                    (profile) => profile.isPublished && profile.name === member.name,
+                  );
+                  const profile = matches.length === 1 ? matches[0] : undefined;
+                  const content = (
+                    <>
+                      <p className="font-semibold">{member.name}</p>
+                      <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">
+                        {member.role}
+                      </p>
+                    </>
+                  );
+
+                  return (
+                    <li key={`${member.name}-${member.role}`}>
+                      {profile ? (
+                        <Link
+                          className="block h-full rounded-lg border border-border bg-surface p-4 transition hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                          href={`/profiles/${profile.slug}`}
+                        >
+                          {content}
+                        </Link>
+                      ) : (
+                        <div className="h-full rounded-lg border border-border bg-surface p-4">
+                          {content}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ) : null}
@@ -148,25 +172,25 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           <Card>
             <CardContent className="space-y-4 p-5">
               <h2 className="text-xl font-semibold tracking-normal">
-                프로젝트 기간
+                {uiCopy.projectDetail.heading4}
               </h2>
               <dl className="space-y-3 text-sm">
                 {startedAt ? (
                   <div>
-                    <dt className="text-neutral-500">시작</dt>
+                    <dt className="text-neutral-500">{uiCopy.projectDetail.dt}</dt>
                     <dd className="mt-1 font-medium">{startedAt}</dd>
                   </div>
                 ) : null}
                 {releasedAt ? (
                   <div>
-                    <dt className="text-neutral-500">공개</dt>
+                    <dt className="text-neutral-500">{uiCopy.projectDetail.dt2}</dt>
                     <dd className="mt-1 font-medium">{releasedAt}</dd>
                   </div>
                 ) : null}
                 {!startedAt && !releasedAt ? (
                   <div>
-                    <dt className="text-neutral-500">일정</dt>
-                    <dd className="mt-1 font-medium">정리 중</dd>
+                    <dt className="text-neutral-500">{uiCopy.projectDetail.dt3}</dt>
+                    <dd className="mt-1 font-medium">{uiCopy.projectDetail.dd}</dd>
                   </div>
                 ) : null}
               </dl>
@@ -176,7 +200,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           <Card>
             <CardContent className="space-y-4 p-5">
               <h2 className="text-xl font-semibold tracking-normal">
-                관련 링크
+                {uiCopy.projectDetail.heading5}
               </h2>
               <ProjectLinks links={project.links} />
             </CardContent>

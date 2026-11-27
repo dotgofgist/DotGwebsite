@@ -1,3 +1,4 @@
+import { noticesCopy as uiCopy } from "../../../content/copy/notices.ts";
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -25,12 +26,12 @@ export function NoticeDetail({ notice }: NoticeDetailProps) {
             <NoticePinnedBadge pinned={notice.pinned} />
             {publishedAt ? (
               <time className="text-sm text-neutral-500" dateTime={notice.publishedAt}>
-                발행 {publishedAt}
+                {uiCopy.noticeDetail.time}{publishedAt}
               </time>
             ) : null}
             {notice.updatedAt && updatedAt ? (
               <time className="text-sm text-neutral-500" dateTime={notice.updatedAt}>
-                수정 {updatedAt}
+                {uiCopy.noticeDetail.time2}{updatedAt}
               </time>
             ) : null}
           </div>
@@ -58,7 +59,7 @@ export function NoticeDetail({ notice }: NoticeDetailProps) {
               className={buttonClasses({ variant: "secondary" })}
               href="/notices"
             >
-              공지사항 목록으로 돌아가기
+              {uiCopy.noticeDetail.link}
             </Link>
           </div>
         </div>

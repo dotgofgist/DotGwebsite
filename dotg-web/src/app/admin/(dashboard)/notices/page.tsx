@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPageHeader } from "@/components/shared/admin-page-header";
@@ -6,7 +7,7 @@ import { getAllAdminNotices } from "@/features/notices/admin-queries";
 import { NoticeTable } from "@/features/notices/components/notice-table";
 
 export const metadata: Metadata = {
-  title: "공지사항 관리",
+  title: uiCopy.noticesPage.metadataTitle,
 };
 
 export default async function AdminNoticesPage() {
@@ -17,11 +18,11 @@ export default async function AdminNoticesPage() {
       <AdminPageHeader
         action={
           <Link className={buttonClasses()} href="/admin/notices/new">
-            새 공지사항
+            {uiCopy.noticesPage.link}
           </Link>
         }
-        description="공지사항 목록과 저장 기능은 Supabase 데이터와 연결됩니다."
-        title="공지사항 관리"
+        description={uiCopy.noticesPage.description}
+        title={uiCopy.noticesPage.title}
       />
       <NoticeTable notices={notices} />
     </div>

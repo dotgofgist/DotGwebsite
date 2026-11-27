@@ -1,3 +1,4 @@
+import { recruitmentCopy as uiCopy } from "../../content/copy/recruitment.ts";
 import type {
   ContentStatus,
   RecruitmentStatus,
@@ -150,46 +151,46 @@ export function validateRecruitmentFormData(formData: FormData):
   const fieldErrors: NonNullable<RecruitmentActionState["fieldErrors"]> = {};
 
   if (id && !uuidPattern.test(id)) {
-    fieldErrors.title = "모집 정보 id가 올바르지 않습니다.";
+    fieldErrors.title = uiCopy.validation.titleError;
   }
   if (!title || title.length > 150 || !isPlainText(title)) {
-    fieldErrors.title = "제목은 1~150자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.title = uiCopy.validation.titleError2;
   }
   if (!summary || summary.length > 500 || !isPlainText(summary)) {
-    fieldErrors.summary = "요약은 1~500자의 일반 텍스트로 입력해 주세요.";
+    fieldErrors.summary = uiCopy.validation.summaryError;
   }
   if (!recruitmentStatuses.has(status)) {
-    fieldErrors.status = "모집 상태를 확인해 주세요.";
+    fieldErrors.status = uiCopy.validation.statusError;
   }
   if (!contentStatuses.has(publicationStatus)) {
-    fieldErrors.publicationStatus = "공개 상태를 확인해 주세요.";
+    fieldErrors.publicationStatus = uiCopy.validation.publicationStatusError;
   }
   if (target.length === 0 || target.some((item) => item.length > 120)) {
-    fieldErrors.target = "모집 대상은 한 줄에 하나씩, 1개 이상 입력해 주세요.";
+    fieldErrors.target = uiCopy.validation.targetError;
   }
   if (
     qualifications.length === 0 ||
     qualifications.some((item) => item.length > 160)
   ) {
-    fieldErrors.qualifications = "지원 자격은 한 줄에 하나씩, 1개 이상 입력해 주세요.";
+    fieldErrors.qualifications = uiCopy.validation.qualificationsError;
   }
   if (activities.length === 0 || activities.some((item) => item.length > 160)) {
-    fieldErrors.activities = "주요 활동은 한 줄에 하나씩, 1개 이상 입력해 주세요.";
+    fieldErrors.activities = uiCopy.validation.activitiesError;
   }
   if (startsAt && !isRealDate(startsAt)) {
-    fieldErrors.startsAt = "시작일은 YYYY-MM-DD 형식이어야 합니다.";
+    fieldErrors.startsAt = uiCopy.validation.startsAtError;
   }
   if (endsAt && !isRealDate(endsAt)) {
-    fieldErrors.endsAt = "종료일은 YYYY-MM-DD 형식이어야 합니다.";
+    fieldErrors.endsAt = uiCopy.validation.endsAtError;
   }
   if (startsAt && endsAt && endsAt < startsAt) {
-    fieldErrors.endsAt = "종료일은 시작일보다 빠를 수 없습니다.";
+    fieldErrors.endsAt = uiCopy.validation.endsAtError2;
   }
   if (!applicationLabel || applicationLabel.length > 80 || !isPlainText(applicationLabel)) {
-    fieldErrors.applicationLabel = "지원 버튼 라벨은 1~80자로 입력해 주세요.";
+    fieldErrors.applicationLabel = uiCopy.validation.applicationLabelError;
   }
   if (applicationUrl && !isSafeUrl(applicationUrl)) {
-    fieldErrors.applicationUrl = "지원 URL은 http 또는 https 주소만 사용할 수 있습니다.";
+    fieldErrors.applicationUrl = uiCopy.validation.applicationUrlError;
   }
   if (
     process.length > 20 ||
@@ -201,17 +202,17 @@ export function validateRecruitmentFormData(formData: FormData):
         step.description.length > 300,
     )
   ) {
-    fieldErrors.process = "절차는 한 줄에 제목|설명 형식으로 입력해 주세요.";
+    fieldErrors.process = uiCopy.validation.processError;
   }
   if (contactLabel && contactLabel.length > 80) {
-    fieldErrors.contactLabel = "문의 라벨은 80자 이하로 입력해 주세요.";
+    fieldErrors.contactLabel = uiCopy.validation.contactLabelError;
   }
   if (contactValue && contactValue.length > 160) {
-    fieldErrors.contactValue = "문의 값은 160자 이하로 입력해 주세요.";
+    fieldErrors.contactValue = uiCopy.validation.contactValueError;
   }
   if (contactHref && (!contactValue || !isSafeUrl(contactHref))) {
     fieldErrors.contactHref =
-      "문의 링크는 표시 값과 함께 http 또는 https 주소로 입력해 주세요.";
+      uiCopy.validation.contactHrefError;
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -219,7 +220,7 @@ export function validateRecruitmentFormData(formData: FormData):
       ok: false,
       state: {
         status: "error",
-        message: "입력한 모집 정보를 확인해 주세요.",
+        message: uiCopy.validation.stateMessage,
         fieldErrors,
       },
     };

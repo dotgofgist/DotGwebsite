@@ -1,5 +1,7 @@
 "use client";
 
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 
@@ -8,7 +10,7 @@ export function ProjectThumbnailSubmitButton() {
 
   return (
     <Button aria-disabled={pending} disabled={pending} type="submit">
-      {pending ? "업로드 중" : "대표 이미지 저장"}
+      {pending ? uiCopy.projectThumbnailSubmitButton.text : uiCopy.projectThumbnailSubmitButton.text2}
     </Button>
   );
 }

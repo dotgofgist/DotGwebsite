@@ -1,3 +1,4 @@
+import { settingsCopy as uiCopy } from "../../content/copy/settings.ts";
 import { contactItems as configContactItems } from "@/config/contact";
 import { siteConfig } from "@/config/site";
 import { socialLinks as configSocialLinks } from "@/config/social";
@@ -34,7 +35,7 @@ export async function getPublicSiteSettings(): Promise<SiteSettings> {
     .maybeSingle();
 
   if (error) {
-    throw new Error("사이트 설정을 불러오지 못했습니다.");
+    throw new Error(uiCopy.publicQueries.error);
   }
 
   if (!data) {
@@ -66,7 +67,7 @@ export async function getPublicContactItems(): Promise<ContactItem[]> {
     .order("created_at", { ascending: true });
 
   if (error) {
-    throw new Error("연락처를 불러오지 못했습니다.");
+    throw new Error(uiCopy.publicQueries.error2);
   }
 
   return data.map((row) => mapContactItemRowToContactItem(row));
@@ -87,7 +88,7 @@ export async function getPublicSocialLinks(): Promise<SocialLink[]> {
     .order("created_at", { ascending: true });
 
   if (error) {
-    throw new Error("SNS 링크를 불러오지 못했습니다.");
+    throw new Error(uiCopy.publicQueries.error3);
   }
 
   return data.map((row) => mapSocialLinkRowToSocialLink(row));

@@ -1,5 +1,8 @@
 "use server";
 
+import { settingsCopy as uiCopy } from "../../content/copy/settings.ts";
+import { formatCopy } from "../../content/copy/format.ts";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { siteConfig } from "@/config/site";
@@ -55,7 +58,7 @@ async function uploadSiteAsset(
     .maybeSingle();
 
   if (existing.error) {
-    return { status: "error", message: "Could not load site image state." };
+    return { status: "error", message: uiCopy.imageActions.message };
   }
 
   const image = await validateImageFile(formData.get("image"), {
@@ -80,7 +83,7 @@ async function uploadSiteAsset(
   if (upload.error) {
     return {
       status: "error",
-      message: `Could not upload the ${options.fieldName} image.`,
+      message: formatCopy(uiCopy.imageActions.message2, { optionsFieldName: options.fieldName }),
     };
   }
 
@@ -125,15 +128,15 @@ async function uploadSiteAsset(
       return {
         status: "error",
         message:
-          "Image save failed and the uploaded object could not be cleaned up automatically.",
+          uiCopy.imageActions.message3,
       };
     }
 
     return {
       status: "error",
       message: save.error
-        ? `Could not save the ${options.fieldName} image.`
-        : "The site image changed while you were editing. Please retry.",
+        ? formatCopy(uiCopy.imageActions.message4, { optionsFieldName: options.fieldName })
+        : uiCopy.imageActions.message5,
     };
   }
 
@@ -156,7 +159,7 @@ export async function updateSiteLogoAction(
   formData: FormData,
 ): Promise<SiteImageActionState> {
   return uploadSiteAsset(formData, {
-    fieldName: "Site logo",
+    fieldName: uiCopy.imageActions.logoFieldName,
     kind: "logo",
     maxBytes: SITE_LOGO_MAX_BYTES,
     dimensions: SITE_LOGO_IMAGE_CONSTRAINTS,
@@ -168,7 +171,7 @@ export async function updateSiteHeroImageAction(
   formData: FormData,
 ): Promise<SiteImageActionState> {
   return uploadSiteAsset(formData, {
-    fieldName: "Hero",
+    fieldName: uiCopy.imageActions.heroFieldName,
     kind: "hero",
     maxBytes: SITE_HERO_MAX_BYTES,
     dimensions: SITE_HERO_IMAGE_CONSTRAINTS,

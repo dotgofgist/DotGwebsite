@@ -1,3 +1,4 @@
+import { recruitmentCopy as uiCopy } from "../../../content/copy/recruitment.ts";
 import { Container } from "@/components/ui/container";
 import type { Recruitment } from "../types";
 
@@ -14,12 +15,12 @@ export function RecruitmentProcess({ recruitment }: RecruitmentProcessProps) {
     <section className="py-14">
       <Container className="space-y-8">
         <div className="max-w-2xl space-y-3">
-          <p className="text-sm font-semibold text-primary">지원 절차</p>
+          <p className="text-sm font-semibold text-primary">{uiCopy.recruitmentProcess.description}</p>
           <h2 className="text-2xl font-semibold tracking-normal">
-            안내된 절차에 따라 지원을 준비합니다
+            {uiCopy.recruitmentProcess.heading}
           </h2>
           <p className="text-sm leading-7 text-neutral-600 dark:text-neutral-300">
-            실제 모집 방식이 확정되면 각 단계의 세부 안내가 함께 업데이트됩니다.
+            {uiCopy.recruitmentProcess.description2}
           </p>
         </div>
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -29,7 +30,7 @@ export function RecruitmentProcess({ recruitment }: RecruitmentProcessProps) {
               key={step.title}
             >
               <p className="text-sm font-semibold text-primary">
-                {index + 1}. 단계
+                {index + 1}{uiCopy.recruitmentProcess.description3}
               </p>
               <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
               <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">

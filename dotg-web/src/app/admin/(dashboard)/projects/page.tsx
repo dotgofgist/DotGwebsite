@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPageHeader } from "@/components/shared/admin-page-header";
@@ -6,7 +7,7 @@ import { getAllAdminProjects } from "@/features/projects/admin-queries";
 import { ProjectTable } from "@/features/projects/components/project-table";
 
 export const metadata: Metadata = {
-  title: "프로젝트 관리",
+  title: uiCopy.projectsPage.metadataTitle,
 };
 
 export default async function AdminProjectsPage() {
@@ -17,11 +18,11 @@ export default async function AdminProjectsPage() {
       <AdminPageHeader
         action={
           <Link className={buttonClasses()} href="/admin/projects/new">
-            새 프로젝트
+            {uiCopy.projectsPage.link}
           </Link>
         }
-        description="프로젝트 목록과 저장 기능은 Supabase 데이터와 연결됩니다."
-        title="프로젝트 관리"
+        description={uiCopy.projectsPage.description}
+        title={uiCopy.projectsPage.title}
       />
       <ProjectTable projects={projects} />
     </div>

@@ -1,3 +1,4 @@
+import { sharedCopy as uiCopy } from "../../content/copy/shared.ts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getPublicContactItems } from "@/features/settings/public-queries";
 
@@ -13,10 +14,10 @@ export async function ContactCard() {
       <Card>
         <CardContent className="p-8 text-center">
           <h2 className="text-xl font-semibold tracking-normal">
-            현재 등록된 연락처가 없습니다
+            {uiCopy.contactCard.heading}
           </h2>
           <p className="mt-3 text-sm leading-6 text-neutral-500">
-            확인된 연락 수단이 생기면 이 페이지에 표시됩니다.
+            {uiCopy.contactCard.description}
           </p>
         </CardContent>
       </Card>
@@ -39,7 +40,7 @@ export async function ContactCard() {
                 target={isExternalHref(item.href) ? "_blank" : undefined}
               >
                 {item.value}
-                {isExternalHref(item.href) ? " 새 탭에서 열기" : ""}
+                {isExternalHref(item.href) ? uiCopy.contactCard.text : ""}
               </a>
             ) : (
               <p className="text-sm font-semibold text-foreground break-words">

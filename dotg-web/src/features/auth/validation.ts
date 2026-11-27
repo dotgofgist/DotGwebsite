@@ -1,3 +1,4 @@
+import { authCopy as uiCopy } from "../../content/copy/auth.ts";
 import type { LoginActionState } from "./types";
 
 export type LoginCredentials = {
@@ -25,15 +26,15 @@ export function validateLoginForm(formData: FormData):
   const fieldErrors: NonNullable<LoginActionState["fieldErrors"]> = {};
 
   if (!email) {
-    fieldErrors.email = "이메일을 입력해 주세요.";
+    fieldErrors.email = uiCopy.validation.emailError;
   } else if (email.length > emailMaxLength || !emailPattern.test(email)) {
-    fieldErrors.email = "올바른 이메일 형식을 입력해 주세요.";
+    fieldErrors.email = uiCopy.validation.emailError2;
   }
 
   if (!password) {
-    fieldErrors.password = "비밀번호를 입력해 주세요.";
+    fieldErrors.password = uiCopy.validation.passwordError;
   } else if (password.length > passwordMaxLength) {
-    fieldErrors.password = "비밀번호가 너무 깁니다.";
+    fieldErrors.password = uiCopy.validation.passwordError2;
   }
 
   if (fieldErrors.email || fieldErrors.password) {
@@ -41,7 +42,7 @@ export function validateLoginForm(formData: FormData):
       ok: false,
       state: {
         status: "error",
-        message: "입력한 내용을 확인해 주세요.",
+        message: uiCopy.validation.stateMessage,
         fieldErrors,
       },
     };

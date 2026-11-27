@@ -1,3 +1,4 @@
+import { demoCopy as uiCopy } from "../../content/copy/demo.ts";
 import type { Project } from "./types";
 import { legacyGames } from "./legacy-games";
 
@@ -6,17 +7,17 @@ export const projects: Project[] = [
   {
     id: "project-aurora",
     slug: "project-aurora",
-    title: "Project Aurora",
-    summary: "픽셀 그래픽 기반의 탐험 게임 프로토타입입니다.",
+    title: uiCopy.projects.projects2Title,
+    summary: uiCopy.projects.projects2Summary,
     description:
-      "Project Aurora는 작은 세계를 탐험하며 단서를 모으는 게임 콘셉트를 실험하는 샘플 프로젝트입니다. 이동, 상호작용, 맵 구성처럼 탐험 게임의 기본 감각을 확인하는 데 초점을 둡니다. 실제 공개 이력이나 배포 성과가 아닌 웹사이트 구성을 위한 임시 데이터입니다.",
+      uiCopy.projects.projects2Description,
     status: "developing",
-    tags: ["2D", "픽셀", "탐험", "프로토타입"],
+    tags: [uiCopy.projects.projects2Tags1, uiCopy.projects.projects2Tags2, uiCopy.projects.projects2Tags3, uiCopy.projects.projects2Tags4],
     featured: true,
     members: [
-      { name: "기획 팀", role: "플레이 경험 설계" },
-      { name: "개발 팀", role: "프로토타입 구현" },
-      { name: "아트 팀", role: "픽셀 그래픽 방향" },
+      { name: uiCopy.projects.projects2Members1Name, role: uiCopy.projects.projects2Members1Role },
+      { name: uiCopy.projects.projects2Members2Name, role: uiCopy.projects.projects2Members2Role },
+      { name: uiCopy.projects.projects2Members3Name, role: uiCopy.projects.projects2Members3Role },
     ],
     links: [],
     startedAt: "2026-03-01",
@@ -25,16 +26,16 @@ export const projects: Project[] = [
   {
     id: "signal-lost",
     slug: "signal-lost",
-    title: "Signal Lost",
-    summary: "제한된 공간에서 단서를 찾는 퍼즐 게임 콘셉트입니다.",
+    title: uiCopy.projects.projects3Title,
+    summary: uiCopy.projects.projects3Summary,
     description:
-      "Signal Lost는 좁은 공간 안에서 관찰과 추론을 통해 다음 행동을 찾는 퍼즐 게임 콘셉트입니다. 분위기, 단서 배치, 상호작용 규칙을 중심으로 아이디어를 정리하는 단계입니다. 아직 실제 출시나 외부 링크가 연결된 프로젝트는 아닙니다.",
+      uiCopy.projects.projects3Description,
     status: "planning",
-    tags: ["퍼즐", "기획", "미스터리"],
+    tags: [uiCopy.projects.projects3Tags1, uiCopy.projects.projects3Tags2, uiCopy.projects.projects3Tags3],
     featured: true,
     members: [
-      { name: "기획 팀", role: "퍼즐 구조 설계" },
-      { name: "사운드 팀", role: "분위기 구성" },
+      { name: uiCopy.projects.projects3Members1Name, role: uiCopy.projects.projects3Members1Role },
+      { name: uiCopy.projects.projects3Members2Name, role: uiCopy.projects.projects3Members2Role },
     ],
     links: [],
     createdAt: "2026-04-05",
@@ -42,18 +43,18 @@ export const projects: Project[] = [
   {
     id: "project-forge",
     slug: "project-forge",
-    title: "Project Forge",
-    summary: "여러 개발 실험을 기록하는 팀 프로젝트입니다.",
+    title: uiCopy.projects.projects4Title,
+    summary: uiCopy.projects.projects4Summary,
     description:
-      "Project Forge는 입력, UI, 전투, 저장 구조처럼 게임 개발에서 반복적으로 필요한 기능을 작은 실험으로 나누어 확인하는 샘플 프로젝트입니다. 완성된 상업 게임을 의미하지 않으며, 제작 과정과 학습 기록을 정리하기 위한 형태입니다. 웹사이트에서는 공개된 샘플 프로젝트 상태를 보여주는 예시로 사용합니다.",
+      uiCopy.projects.projects4Description,
     status: "released",
-    tags: ["Unity", "UI", "개발 실험", "팀 프로젝트"],
+    tags: [uiCopy.projects.projects4Tags1, uiCopy.projects.projects4Tags2, uiCopy.projects.projects4Tags3, uiCopy.projects.projects4Tags4],
     featured: false,
     members: [
-      { name: "개발 팀", role: "기능 실험" },
-      { name: "기획 팀", role: "테스트 시나리오" },
-      { name: "아트 팀", role: "UI 스타일 점검" },
-      { name: "사운드 팀", role: "효과음 테스트" },
+      { name: uiCopy.projects.projects4Members1Name, role: uiCopy.projects.projects4Members1Role },
+      { name: uiCopy.projects.projects4Members2Name, role: uiCopy.projects.projects4Members2Role },
+      { name: uiCopy.projects.projects4Members3Name, role: uiCopy.projects.projects4Members3Role },
+      { name: uiCopy.projects.projects4Members4Name, role: uiCopy.projects.projects4Members4Role },
     ],
     links: [],
     startedAt: "2026-01-15",

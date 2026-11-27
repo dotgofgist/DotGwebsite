@@ -1,3 +1,4 @@
+import { noticesCopy as uiCopy } from "../../../content/copy/notices.ts";
 import Link from "next/link";
 import { AdminEmptyState } from "@/components/shared/admin-empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -13,17 +14,17 @@ type NoticeTableProps = {
 };
 
 const publicationLabels: Record<ContentStatus, string> = {
-  draft: "초안",
-  published: "공개",
-  archived: "보관",
+  draft: uiCopy.noticeTable.publicationLabelsDraft,
+  published: uiCopy.noticeTable.publicationLabelsPublished,
+  archived: uiCopy.noticeTable.publicationLabelsArchived,
 };
 
 export function NoticeTable({ notices }: NoticeTableProps) {
   if (notices.length === 0) {
     return (
       <AdminEmptyState
-        title="등록된 공지사항이 없습니다"
-        description="새 공지사항을 생성하면 이 목록에서 관리할 수 있습니다."
+        title={uiCopy.noticeTable.title}
+        description={uiCopy.noticeTable.description}
       />
     );
   }
@@ -34,12 +35,12 @@ export function NoticeTable({ notices }: NoticeTableProps) {
         <table className="w-full min-w-[860px] text-left text-sm">
           <thead className="border-b border-border text-neutral-400">
             <tr>
-              <th className="px-4 py-3 font-medium" scope="col">공지</th>
-              <th className="px-4 py-3 font-medium" scope="col">공개 상태</th>
-              <th className="px-4 py-3 font-medium" scope="col">발행일</th>
-              <th className="px-4 py-3 font-medium" scope="col">수정일</th>
-              <th className="px-4 py-3 font-medium" scope="col">고정</th>
-              <th className="px-4 py-3 font-medium" scope="col">관리</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.noticeTable.column}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.noticeTable.column2}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.noticeTable.column3}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.noticeTable.column4}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.noticeTable.column5}</th>
+              <th className="px-4 py-3 font-medium" scope="col">{uiCopy.noticeTable.column6}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -61,7 +62,7 @@ export function NoticeTable({ notices }: NoticeTableProps) {
                   {formatDate(notice.updatedAt) ?? "-"}
                 </td>
                 <td className="px-4 py-4 align-top">
-                  {notice.pinned ? <NoticePinnedBadge pinned /> : "일반"}
+                  {notice.pinned ? <NoticePinnedBadge pinned /> : uiCopy.noticeTable.text}
                 </td>
                 <td className="px-4 py-4 align-top">
                   <div className="flex flex-wrap gap-2">
@@ -69,18 +70,18 @@ export function NoticeTable({ notices }: NoticeTableProps) {
                       className={buttonClasses({ size: "sm", variant: "secondary" })}
                       href={`/admin/notices/${notice.id}/edit`}
                     >
-                      수정
+                      {uiCopy.noticeTable.link}
                     </Link>
                     {notice.publicationStatus === "published" ? (
                       <Link
                         className={buttonClasses({ size: "sm", variant: "ghost" })}
                         href={`/notices/${notice.slug}`}
                       >
-                        공개 보기
+                        {uiCopy.noticeTable.link2}
                       </Link>
                     ) : (
                       <span className="inline-flex min-h-9 items-center rounded-md px-3 text-sm text-neutral-500">
-                        공개 안 됨
+                        {uiCopy.noticeTable.label}
                       </span>
                     )}
                     <NoticeDeleteForm

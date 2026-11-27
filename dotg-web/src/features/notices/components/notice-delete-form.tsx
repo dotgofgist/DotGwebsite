@@ -1,5 +1,7 @@
 "use client";
 
+import { noticesCopy as uiCopy } from "../../../content/copy/notices.ts";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { deleteNoticeAction } from "../actions";
@@ -22,23 +24,23 @@ export function NoticeDeleteForm({ id, slug, title }: NoticeDeleteFormProps) {
         type="button"
         variant="danger"
       >
-        삭제
+        {uiCopy.noticeDeleteForm.button}
       </Button>
       {open ? (
         <div className="rounded-md border border-border bg-background p-3">
-          <p className="text-sm font-semibold">{title} 삭제</p>
+          <p className="text-sm font-semibold">{title}{uiCopy.noticeDeleteForm.description}</p>
           <p className="mt-1 text-xs leading-5 text-neutral-500">
-            삭제하면 공지사항이 영구적으로 제거됩니다. 보관 상태와 다르게 공개/관리 목록에서 모두 사라집니다.
+            {uiCopy.noticeDeleteForm.description2}
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <Button onClick={() => setOpen(false)} size="sm" type="button" variant="secondary">
-              취소
+              {uiCopy.noticeDeleteForm.button2}
             </Button>
             <form action={deleteNoticeAction}>
               <input name="id" type="hidden" value={id} />
               <input name="slug" type="hidden" value={slug} />
               <Button size="sm" type="submit" variant="danger">
-                삭제 확인
+                {uiCopy.noticeDeleteForm.button3}
               </Button>
             </form>
           </div>

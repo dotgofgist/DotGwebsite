@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -8,8 +9,8 @@ import { getCurrentContentManager } from "@/features/auth/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const metadata: Metadata = {
-  title: "관리자 로그인",
-  description: "DotG 관리자 페이지 로그인",
+  title: uiCopy.loginPage.metadataTitle,
+  description: uiCopy.loginPage.metadataDescription,
   robots: {
     index: false,
     follow: false,
@@ -51,17 +52,16 @@ export default async function AdminLoginPage({
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12 text-foreground">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <p className="text-sm font-semibold text-primary">DotG Admin</p>
-          <CardTitle>관리자 로그인</CardTitle>
+          <p className="text-sm font-semibold text-primary">{uiCopy.loginPage.description}</p>
+          <CardTitle>{uiCopy.loginPage.title}</CardTitle>
           <p className="text-sm leading-6 text-neutral-600 dark:text-neutral-300">
-            editor 또는 admin 역할이 있는 계정만 관리자 페이지에 접근할 수
-            있습니다.
+            {uiCopy.loginPage.description2}
           </p>
         </CardHeader>
         <CardContent className="space-y-5">
           {reason === "not-configured" ? (
             <p className="rounded-md border border-border bg-surface p-3 text-sm text-neutral-600 dark:text-neutral-300">
-              Supabase 인증 환경이 설정되지 않았습니다.
+              {uiCopy.loginPage.description3}
             </p>
           ) : null}
           <AdminLoginForm disabled={!configured} nextPath={nextPath} />
@@ -69,7 +69,7 @@ export default async function AdminLoginPage({
             className="inline-flex rounded-md text-sm font-medium text-neutral-600 hover:text-foreground focus-visible:text-foreground dark:text-neutral-300"
             href="/"
           >
-            공개 사이트로 돌아가기
+            {uiCopy.loginPage.link}
           </Link>
         </CardContent>
       </Card>

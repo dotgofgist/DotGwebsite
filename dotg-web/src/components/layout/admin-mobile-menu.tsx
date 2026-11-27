@@ -1,5 +1,7 @@
 "use client";
 
+import { layoutCopy as uiCopy } from "../../content/copy/layout.ts";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -38,7 +40,7 @@ function AdminMobileMenuContent({ pathname }: { pathname: string }) {
       <button
         aria-controls={adminMobileNavigationId}
         aria-expanded={open}
-        aria-label={open ? "관리자 메뉴 닫기" : "관리자 메뉴 열기"}
+        aria-label={open ? uiCopy.adminMobileMenu.ariaLabel : uiCopy.adminMobileMenu.ariaLabel2}
         className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-background"
         onClick={() => setOpen((current) => !current)}
         type="button"
@@ -50,7 +52,7 @@ function AdminMobileMenuContent({ pathname }: { pathname: string }) {
 
       {open ? (
         <nav
-          aria-label="모바일 관리자 메뉴"
+          aria-label={uiCopy.adminMobileMenu.ariaLabel3}
           className="absolute inset-x-0 top-full border-b border-border bg-surface p-4 shadow-sm"
           id={adminMobileNavigationId}
         >
@@ -80,7 +82,7 @@ function AdminMobileMenuContent({ pathname }: { pathname: string }) {
                 href="/"
                 onClick={() => setOpen(false)}
               >
-                공개 사이트 보기
+                {uiCopy.adminMobileMenu.link}
               </Link>
             </li>
           </ul>

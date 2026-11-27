@@ -1,5 +1,7 @@
 "use client";
 
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+
 import { useActionState, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form-field";
@@ -51,26 +53,26 @@ export function ProjectForm({ initialProject, mode }: ProjectFormProps) {
       ) : null}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <FormField error={state.fieldErrors?.title} htmlFor="project-title" label="프로젝트 이름" required>
+        <FormField error={state.fieldErrors?.title} htmlFor="project-title" label={uiCopy.projectForm.projectTitleLabel} required>
           <Input id="project-title" name="title" required defaultValue={initialProject?.title ?? ""} />
         </FormField>
-        <FormField error={state.fieldErrors?.slug} htmlFor="project-slug" label="slug" required>
+        <FormField error={state.fieldErrors?.slug} htmlFor="project-slug" label={uiCopy.projectForm.projectSlugLabel} required>
           <Input id="project-slug" name="slug" required defaultValue={initialProject?.slug ?? ""} />
         </FormField>
       </div>
 
-      <FormField error={state.fieldErrors?.summary} htmlFor="project-summary" label="요약" required>
+      <FormField error={state.fieldErrors?.summary} htmlFor="project-summary" label={uiCopy.projectForm.projectSummaryLabel} required>
         <Textarea id="project-summary" name="summary" required defaultValue={initialProject?.summary ?? ""} />
       </FormField>
-      <FormField error={state.fieldErrors?.description} htmlFor="project-description" label="상세 설명" required>
+      <FormField error={state.fieldErrors?.description} htmlFor="project-description" label={uiCopy.projectForm.projectDescriptionLabel} required>
         <Textarea id="project-description" name="description" required defaultValue={initialProject?.description ?? ""} />
       </FormField>
 
       <FormField
-        description="YouTube 링크 또는 HTTPS MP4·WebM 영상 주소를 입력하세요. 비워 두고 저장하면 트레일러가 표시되지 않습니다."
+        description={uiCopy.projectForm.projectTrailerUrlDescription}
         error={state.fieldErrors?.trailerUrl}
         htmlFor="project-trailer-url"
-        label="트레일러 영상 URL (선택)"
+        label={uiCopy.projectForm.projectTrailerUrlLabel}
       >
         <Input
           aria-describedby={`project-trailer-url-description${state.fieldErrors?.trailerUrl ? " project-trailer-url-error" : ""}`}
@@ -79,39 +81,39 @@ export function ProjectForm({ initialProject, mode }: ProjectFormProps) {
           maxLength={2048}
           name="trailerUrl"
           onChange={(event) => setTrailerUrl(event.target.value)}
-          placeholder="https://www.youtube.com/watch?v=…"
+          placeholder={uiCopy.projectForm.trailerUrlPlaceholder}
           type="url"
           value={trailerUrl}
         />
       </FormField>
       {parseProjectTrailerUrl(trailerUrl) ? (
         <div className="max-w-2xl space-y-3">
-          <p className="text-sm font-medium">트레일러 미리보기</p>
-          <ProjectTrailer url={trailerUrl} title={initialProject?.title ?? "프로젝트"} poster={initialProject?.thumbnailUrl} />
+          <p className="text-sm font-medium">{uiCopy.projectForm.description}</p>
+          <ProjectTrailer url={trailerUrl} title={initialProject?.title ?? uiCopy.projectForm.title} poster={initialProject?.thumbnailUrl} />
         </div>
       ) : null}
 
       <div className="grid gap-4 md:grid-cols-3">
-        <FormField error={state.fieldErrors?.status} htmlFor="project-status" label="개발 상태">
+        <FormField error={state.fieldErrors?.status} htmlFor="project-status" label={uiCopy.projectForm.projectStatusLabel}>
           <Select id="project-status" name="status" defaultValue={initialProject?.status ?? "planning"}>
-            <option value="planning">기획 중</option>
-            <option value="developing">개발 중</option>
-            <option value="released">공개됨</option>
-            <option value="archived">보관</option>
+            <option value="planning">{uiCopy.projectForm.option}</option>
+            <option value="developing">{uiCopy.projectForm.option2}</option>
+            <option value="released">{uiCopy.projectForm.option3}</option>
+            <option value="archived">{uiCopy.projectForm.option4}</option>
           </Select>
         </FormField>
-        <FormField error={state.fieldErrors?.publicationStatus} htmlFor="project-publication-status" label="공개 상태">
+        <FormField error={state.fieldErrors?.publicationStatus} htmlFor="project-publication-status" label={uiCopy.projectForm.projectPublicationStatusLabel}>
           <Select
             id="project-publication-status"
             name="publicationStatus"
             defaultValue={initialProject?.publicationStatus ?? "draft"}
           >
-            <option value="draft">초안</option>
-            <option value="published">공개</option>
-            <option value="archived">보관</option>
+            <option value="draft">{uiCopy.projectForm.option5}</option>
+            <option value="published">{uiCopy.projectForm.option6}</option>
+            <option value="archived">{uiCopy.projectForm.option7}</option>
           </Select>
         </FormField>
-        <FormField error={state.fieldErrors?.sortOrder} htmlFor="project-sort-order" label="정렬 순서">
+        <FormField error={state.fieldErrors?.sortOrder} htmlFor="project-sort-order" label={uiCopy.projectForm.projectSortOrderLabel}>
           <Input
             id="project-sort-order"
             min={0}
@@ -123,10 +125,10 @@ export function ProjectForm({ initialProject, mode }: ProjectFormProps) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <FormField error={state.fieldErrors?.startedAt} htmlFor="project-started-at" label="시작일">
+        <FormField error={state.fieldErrors?.startedAt} htmlFor="project-started-at" label={uiCopy.projectForm.projectStartedAtLabel}>
           <Input id="project-started-at" name="startedAt" type="date" defaultValue={dateValue(initialProject?.startedAt)} />
         </FormField>
-        <FormField error={state.fieldErrors?.releasedAt} htmlFor="project-released-at" label="공개일">
+        <FormField error={state.fieldErrors?.releasedAt} htmlFor="project-released-at" label={uiCopy.projectForm.projectReleasedAtLabel}>
           <Input id="project-released-at" name="releasedAt" type="date" defaultValue={dateValue(initialProject?.releasedAt)} />
         </FormField>
       </div>
@@ -134,24 +136,24 @@ export function ProjectForm({ initialProject, mode }: ProjectFormProps) {
       <div className="flex items-center gap-3">
         <Checkbox id="project-featured" name="featured" defaultChecked={initialProject?.featured ?? false} />
         <label className="text-sm font-medium" htmlFor="project-featured">
-          대표 프로젝트로 표시
+          {uiCopy.projectForm.label}
         </label>
       </div>
 
-      <FormField error={state.fieldErrors?.tags} htmlFor="project-tags" label="태그" description="쉼표로 구분해 입력">
+      <FormField error={state.fieldErrors?.tags} htmlFor="project-tags" label={uiCopy.projectForm.projectTagsLabel} description={uiCopy.projectForm.projectTagsDescription}>
         <Textarea id="project-tags" name="tags" defaultValue={tagValue} />
       </FormField>
-      <FormField error={state.fieldErrors?.members} htmlFor="project-members" label="참여 구성원" description="한 줄에 이름|역할 형식으로 입력">
+      <FormField error={state.fieldErrors?.members} htmlFor="project-members" label={uiCopy.projectForm.projectMembersLabel} description={uiCopy.projectForm.projectMembersDescription}>
         <Textarea id="project-members" name="members" defaultValue={memberValue} />
       </FormField>
-      <FormField error={state.fieldErrors?.links} htmlFor="project-links" label="외부 링크" description="한 줄에 type|label|https://url 형식으로 입력">
+      <FormField error={state.fieldErrors?.links} htmlFor="project-links" label={uiCopy.projectForm.projectLinksLabel} description={uiCopy.projectForm.projectLinksDescription}>
         <Textarea id="project-links" name="links" defaultValue={linkValue} />
       </FormField>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <ProjectSubmitButton label={mode === "create" ? "프로젝트 생성" : "프로젝트 저장"} />
+        <ProjectSubmitButton label={mode === "create" ? uiCopy.projectForm.label2 : uiCopy.projectForm.label3} />
         <p className="text-sm leading-6 text-neutral-500">
-          저장 시 관리자 권한과 Supabase RLS가 다시 검증됩니다.
+          {uiCopy.projectForm.description2}
         </p>
       </div>
     </form>

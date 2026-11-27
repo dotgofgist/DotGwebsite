@@ -1,3 +1,4 @@
+import { projectsCopy as uiCopy } from "../../content/copy/projects.ts";
 import { shouldUsePublicMockFallback } from "@/lib/supabase/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getPublicStorageUrl } from "@/lib/supabase/storage";
@@ -38,17 +39,19 @@ const projectListColumns = `
   updated_at
 `;
 
+const projectMemberColumns = `
+  id,
+  name,
+  role,
+  sort_order,
+  project_id,
+  created_at,
+  updated_at
+`;
+
 const projectDetailColumns = `
   ${projectListColumns},
-  project_members (
-    id,
-    name,
-    role,
-    sort_order,
-    project_id,
-    created_at,
-    updated_at
-  ),
+  project_members (${projectMemberColumns}),
   project_links (
     id,
     link_type,
@@ -99,7 +102,7 @@ export async function getAllProjects(): Promise<Project[]> {
     .order("published_at", { ascending: false });
 
   if (error) {
-    throw new Error("공개 프로젝트 목록을 불러오지 못했습니다.");
+    throw new Error(uiCopy.queries.error);
   }
 
   return data.map((row) =>
@@ -138,7 +141,7 @@ export async function getProjectBySlug(
     .maybeSingle();
 
   if (error) {
-    throw new Error("공개 프로젝트 상세를 불러오지 못했습니다.");
+    throw new Error(uiCopy.queries.error2);
   }
 
   return data
@@ -153,4 +156,35 @@ export async function getProjectsByStatus(
   status: ProjectStatus,
 ): Promise<Project[]> {
   return (await getAllProjects()).filter((project) => project.status === status);
+}
+
+export async function getProjectsByMemberName(name: string): Promise<Project[]> {
+  if (shouldUsePublicMockFallback("public member projects")) {
+    return sortProjects(
+      projects.filter((project) =>
+        project.members.some((member) => member.name === name),
+      ),
+    );
+  }
+
+  const supabase = await createServerSupabaseClient();
+  const { data, error } = await supabase
+    .from("projects")
+    .select(`${projectListColumns}, project_members!inner(${projectMemberColumns})`)
+    .eq("publication_status", "published")
+    .eq("project_members.name", name)
+    .order("featured", { ascending: false })
+    .order("sort_order", { ascending: true })
+    .order("published_at", { ascending: false });
+
+  if (error) {
+    throw new Error(uiCopy.queries.error);
+  }
+
+  return data.map((row) =>
+    withThumbnailUrl(
+      mapProjectRowToAdminProject(row),
+      getPublicStorageUrl(supabase, PROJECT_IMAGES_BUCKET, row.thumbnail_path),
+    ),
+  );
 }

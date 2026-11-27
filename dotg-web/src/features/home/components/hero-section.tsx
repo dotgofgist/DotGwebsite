@@ -1,3 +1,4 @@
+import { homeCopy as uiCopy } from "../../../content/copy/home.ts";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/button";
@@ -16,9 +17,9 @@ export async function HeroSection() {
               {siteSettings.title}
             </p>
             <h1 className="max-w-3xl text-4xl font-semibold tracking-normal sm:text-5xl lg:text-6xl">
-              지스트 게임창작부
+              {uiCopy.heroSection.heading}
               <br />
-              DotG에 오신 것을 환영합니다
+              {uiCopy.heroSection.heading2}
             </h1>
             <p className="max-w-2xl text-base leading-8 text-neutral-600 dark:text-neutral-300">
               {siteSettings.description}
@@ -26,13 +27,13 @@ export async function HeroSection() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link className={buttonClasses({ size: "lg" })} href="/projects">
-              프로젝트 보기
+              {uiCopy.heroSection.link}
             </Link>
             <Link
               className={buttonClasses({ size: "lg", variant: "secondary" })}
               href="/recruitment"
             >
-              모집 안내
+              {uiCopy.heroSection.link2}
             </Link>
           </div>
         </div>

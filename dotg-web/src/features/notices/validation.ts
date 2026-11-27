@@ -1,3 +1,4 @@
+import { noticesCopy as uiCopy } from "../../content/copy/notices.ts";
 import type { ContentStatus } from "./types";
 
 export type NoticeActionState = {
@@ -51,16 +52,16 @@ export function validateNoticeFormData(formData: FormData):
   const updatedAt = readString(formData, "updatedAt").trim();
   const fieldErrors: NonNullable<NoticeActionState["fieldErrors"]> = {};
 
-  if (id && !uuidPattern.test(id)) fieldErrors.slug = "Invalid notice id.";
-  if (id && !updatedAt) fieldErrors.updatedAt = "Refresh this notice before saving again.";
-  if (!title || title.length > 150) fieldErrors.title = "Title must be 1-150 characters.";
+  if (id && !uuidPattern.test(id)) fieldErrors.slug = uiCopy.validation.slugError;
+  if (id && !updatedAt) fieldErrors.updatedAt = uiCopy.validation.updatedAtError;
+  if (!title || title.length > 150) fieldErrors.title = uiCopy.validation.titleError;
   if (!slugPattern.test(slug) || slug.length > 120) {
-    fieldErrors.slug = "Slug must use lowercase letters, numbers, and single hyphens.";
+    fieldErrors.slug = uiCopy.validation.slugError2;
   }
-  if (!summary || summary.length > 300) fieldErrors.summary = "Summary must be 1-300 characters.";
-  if (!content || content.length > 10000) fieldErrors.content = "Content must be 1-10000 characters.";
+  if (!summary || summary.length > 300) fieldErrors.summary = uiCopy.validation.summaryError;
+  if (!content || content.length > 10000) fieldErrors.content = uiCopy.validation.contentError;
   if (!contentStatuses.has(publicationStatus)) {
-    fieldErrors.publicationStatus = "Choose a valid publication status.";
+    fieldErrors.publicationStatus = uiCopy.validation.publicationStatusError;
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -68,7 +69,7 @@ export function validateNoticeFormData(formData: FormData):
       ok: false,
       state: {
         status: "error",
-        message: "Check the notice form fields.",
+        message: uiCopy.validation.stateMessage,
         fieldErrors,
       },
     };

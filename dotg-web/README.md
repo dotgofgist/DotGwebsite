@@ -94,6 +94,7 @@ The database stores object paths. Public URLs are created when data is queried. 
 
 ## Documentation
 
+- [화면 문구 편집](src/content/copy/README.md) — 한 폴더에서 고정 문구 수정, [전체 문구 테이블](src/content/copy/CATALOG.md)에서 검색
 - `docs/legacy-games.md` — MinePG / StarFlight 등록 자료와 배포 패키지 생성
 - `docs/environment-configuration.md`
 - `docs/supabase-remote-deployment.md`

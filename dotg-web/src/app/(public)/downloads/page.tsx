@@ -1,5 +1,7 @@
 "use client";
 
+import { publicPagesCopy as uiCopy } from "../../../content/copy/public-pages.ts";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Container } from "@/components/ui/container";
@@ -47,7 +49,7 @@ export default function DownloadsPage() {
       setErrorMessage(null);
       setFiles((data ?? []).filter(file => file.name !== ".emptyFolderPlaceholder"));
     }).catch(() => {
-      setErrorMessage("자료 목록을 불러오지 못했습니다.");
+      setErrorMessage(uiCopy.downloadsPage.errorMessage);
       setFiles([]);
     }).finally(() => setLoading(false));
   }, [supabase]);
@@ -63,7 +65,7 @@ export default function DownloadsPage() {
     const { data, error } = await supabase.storage.from(DOWNLOADS_BUCKET).download(name);
 
     if (error) {
-      setErrorMessage("파일을 다운로드하지 못했습니다. 잠시 후 다시 시도해주세요.");
+      setErrorMessage(uiCopy.downloadsPage.errorMessage2);
       setDownloading(null);
       return;
     }
@@ -83,10 +85,10 @@ export default function DownloadsPage() {
     <Container className="py-14 sm:py-20">
       <div className="mx-auto max-w-5xl">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-primary">Downloads</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">자료실</h1>
+          <p className="text-sm font-medium text-primary">{uiCopy.downloadsPage.description}</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{uiCopy.downloadsPage.heading}</h1>
           <p className="mt-4 leading-7 text-neutral-400">
-            DotG에서 공유하는 프로젝트 자료와 파일을 내려받을 수 있습니다.
+            {uiCopy.downloadsPage.description2}
           </p>
         </div>
 
@@ -98,9 +100,9 @@ export default function DownloadsPage() {
 
         <section className="mt-10 overflow-hidden rounded-xl border border-border bg-surface">
           {loading ? (
-            <p className="px-6 py-12 text-sm text-neutral-400">자료를 불러오는 중...</p>
+            <p className="px-6 py-12 text-sm text-neutral-400">{uiCopy.downloadsPage.description3}</p>
           ) : files.length === 0 ? (
-            <p className="px-6 py-12 text-sm text-neutral-400">현재 등록된 자료가 없습니다.</p>
+            <p className="px-6 py-12 text-sm text-neutral-400">{uiCopy.downloadsPage.description4}</p>
           ) : (
             <ul className="divide-y divide-border">
               {files.map((file) => (
@@ -117,7 +119,7 @@ export default function DownloadsPage() {
                     onClick={() => void handleDownload(file.name)}
                     type="button"
                   >
-                    {downloading === file.name ? "다운로드 중..." : "다운로드"}
+                    {downloading === file.name ? uiCopy.downloadsPage.text : uiCopy.downloadsPage.text2}
                   </button>
                 </li>
               ))}

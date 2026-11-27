@@ -1,5 +1,7 @@
 "use client";
 
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
+
 import { useActionState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form-field";
@@ -38,26 +40,26 @@ export function ContactItemForm({
         </p>
       ) : null}
       <div className="grid gap-4 md:grid-cols-2">
-        <FormField error={state.fieldErrors?.label} htmlFor="contact-label" label="연락처 라벨" required>
+        <FormField error={state.fieldErrors?.label} htmlFor="contact-label" label={uiCopy.contactItemForm.contactLabelLabel} required>
           <Input id="contact-label" name="label" required defaultValue={initialContactItem?.label ?? ""} />
         </FormField>
-        <FormField error={state.fieldErrors?.value} htmlFor="contact-value" label="표시 값" required>
+        <FormField error={state.fieldErrors?.value} htmlFor="contact-value" label={uiCopy.contactItemForm.contactValueLabel} required>
           <Input id="contact-value" name="value" required defaultValue={initialContactItem?.value ?? ""} />
         </FormField>
       </div>
       <FormField
         error={state.fieldErrors?.href}
         htmlFor="contact-href"
-        label="링크"
-        description="http, https, mailto 주소만 사용할 수 있습니다."
+        label={uiCopy.contactItemForm.contactHrefLabel}
+        description={uiCopy.contactItemForm.contactHrefDescription}
       >
         <Input id="contact-href" name="href" defaultValue={initialContactItem?.href ?? ""} />
       </FormField>
-      <FormField error={state.fieldErrors?.description} htmlFor="contact-description" label="설명">
+      <FormField error={state.fieldErrors?.description} htmlFor="contact-description" label={uiCopy.contactItemForm.contactDescriptionLabel}>
         <Textarea id="contact-description" name="description" defaultValue={initialContactItem?.description ?? ""} />
       </FormField>
       <div className="grid gap-4 md:grid-cols-2">
-        <FormField error={state.fieldErrors?.sortOrder} htmlFor="contact-sort-order" label="정렬 순서">
+        <FormField error={state.fieldErrors?.sortOrder} htmlFor="contact-sort-order" label={uiCopy.contactItemForm.contactSortOrderLabel}>
           <Input
             id="contact-sort-order"
             min={0}
@@ -69,11 +71,11 @@ export function ContactItemForm({
         <div className="flex items-center gap-3 pt-7">
           <Checkbox id="contact-is-active" name="isActive" defaultChecked={initialContactItem?.isActive ?? true} />
           <label className="text-sm font-medium" htmlFor="contact-is-active">
-            공개 연락처로 표시
+            {uiCopy.contactItemForm.label}
           </label>
         </div>
       </div>
-      <SettingsSubmitButton label={mode === "create" ? "연락처 생성" : "연락처 저장"} />
+      <SettingsSubmitButton label={mode === "create" ? uiCopy.contactItemForm.label2 : uiCopy.contactItemForm.label3} />
     </form>
   );
 }

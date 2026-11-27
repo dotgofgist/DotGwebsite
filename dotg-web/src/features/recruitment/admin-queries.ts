@@ -1,3 +1,4 @@
+import { recruitmentCopy as uiCopy } from "../../content/copy/recruitment.ts";
 import { requireContentManager } from "@/features/auth/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { mapRecruitmentRowToAdminRecruitment } from "./admin-mappers";
@@ -52,7 +53,7 @@ export async function getAllAdminRecruitments(): Promise<AdminRecruitment[]> {
     .order("created_at", { ascending: false });
 
   if (error) {
-    throw new Error("관리자 모집 정보를 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error);
   }
 
   return data.map((row) => mapRecruitmentRowToAdminRecruitment(row));
@@ -79,7 +80,7 @@ export async function getAdminRecruitmentById(
     .maybeSingle();
 
   if (error) {
-    throw new Error("관리자 모집 정보를 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error2);
   }
 
   return data ? mapRecruitmentRowToAdminRecruitment(data) : undefined;
@@ -101,7 +102,7 @@ export async function getCurrentAdminRecruitment(): Promise<
     .maybeSingle();
 
   if (error) {
-    throw new Error("현재 모집 정보를 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error3);
   }
 
   return data ? mapRecruitmentRowToAdminRecruitment(data) : undefined;

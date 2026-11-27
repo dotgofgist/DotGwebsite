@@ -1,3 +1,4 @@
+import { publicPagesCopy as uiCopy } from "../../content/copy/public-pages.ts";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { getCanonicalUrl } from "@/config/site-url";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl("/"),
   },
   title: { absolute: siteConfig.title },
-  description: "Gist의 게임창작부 DotG의 활동과 프로젝트를 소개합니다.",
+  description: uiCopy.page.metadataDescription,
 };
 
 export default function HomePage() {

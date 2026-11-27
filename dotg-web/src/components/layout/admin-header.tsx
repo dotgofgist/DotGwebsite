@@ -1,3 +1,4 @@
+import { layoutCopy as uiCopy } from "../../content/copy/layout.ts";
 import Link from "next/link";
 import { LogoutForm } from "@/features/auth/components/logout-form";
 import type { ContentManagerIdentity } from "@/features/auth/types";
@@ -16,7 +17,7 @@ export async function AdminHeader({ managerPromise }: AdminHeaderProps) {
         <div className="flex min-w-0 items-center gap-3">
           <AdminMobileMenu />
           <div className="min-w-0">
-            <p className="text-sm font-semibold">관리자 페이지</p>
+            <p className="text-sm font-semibold">{uiCopy.adminHeader.description}</p>
             <p className="truncate text-xs text-neutral-500">
               {manager.displayName ?? manager.email ?? manager.id}
               {" · "}
@@ -29,7 +30,7 @@ export async function AdminHeader({ managerPromise }: AdminHeaderProps) {
             className="hidden rounded-md px-3 py-2 text-sm font-medium text-neutral-400 hover:bg-surface hover:text-foreground focus-visible:bg-surface sm:inline-flex"
             href="/"
           >
-            공개 사이트 보기
+            {uiCopy.adminHeader.link}
           </Link>
           <LogoutForm />
         </div>

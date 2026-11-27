@@ -1,3 +1,5 @@
+import { projectsCopy as uiCopy } from "../../content/copy/projects.ts";
+import { formatCopy } from "../../content/copy/format.ts";
 import games from "../../../content/legacy-games.json";
 import type { Project } from "./types";
 
@@ -16,7 +18,7 @@ export const legacyGames: Project[] = games.map((game) => ({
   members: game.members,
   links: [{
     type: "download",
-    label: `Windows v${game.version} 다운로드`,
+    label: formatCopy(uiCopy.legacyGames.links1Label, { gameVersion: game.version }),
     href: game.downloadUrl,
   }],
   createdAt: "2026-11-20",

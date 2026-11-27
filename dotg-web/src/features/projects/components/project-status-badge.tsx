@@ -1,11 +1,12 @@
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
 import { Badge } from "@/components/ui/badge";
 import type { ProjectStatus } from "../types";
 
 const statusLabels: Record<ProjectStatus, string> = {
-  planning: "기획 중",
-  developing: "개발 중",
-  released: "공개됨",
-  archived: "보관",
+  planning: uiCopy.projectStatusBadge.statusLabelsPlanning,
+  developing: uiCopy.projectStatusBadge.statusLabelsDeveloping,
+  released: uiCopy.projectStatusBadge.statusLabelsReleased,
+  archived: uiCopy.projectStatusBadge.statusLabelsArchived,
 };
 
 const statusTones: Record<ProjectStatus, "default" | "primary" | "success"> = {

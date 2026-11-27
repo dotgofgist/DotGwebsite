@@ -1,5 +1,7 @@
 "use client";
 
+import { authCopy as uiCopy } from "../../../content/copy/auth.ts";
+
 import { useActionState } from "react";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
@@ -32,7 +34,7 @@ export function AdminLoginForm({
       <FormField
         error={state.fieldErrors?.email}
         htmlFor="admin-email"
-        label="이메일"
+        label={uiCopy.adminLoginForm.adminEmailLabel}
         required
       >
         <Input
@@ -49,7 +51,7 @@ export function AdminLoginForm({
       <FormField
         error={state.fieldErrors?.password}
         htmlFor="admin-password"
-        label="비밀번호"
+        label={uiCopy.adminLoginForm.adminPasswordLabel}
         required
       >
         <Input
@@ -67,8 +69,8 @@ export function AdminLoginForm({
       <p className="text-sm leading-6 text-neutral-500" role="status">
         {state.message ??
           (disabled
-            ? "Supabase 인증 환경이 설정되지 않았습니다."
-            : "관리자 계정으로 로그인해 주세요.")}
+            ? uiCopy.adminLoginForm.text
+            : uiCopy.adminLoginForm.text2)}
       </p>
     </form>
   );

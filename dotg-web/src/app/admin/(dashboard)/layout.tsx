@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import { AdminHeader } from "@/components/layout/admin-header";
 import { AdminSidebar } from "@/components/layout/admin-sidebar";
@@ -26,7 +27,7 @@ export default function AdminDashboardLayout({
         className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         href="#admin-main-content"
       >
-        관리자 본문 바로가기
+        {uiCopy.layout.a}
       </a>
       <AdminSidebar />
       <div className="min-w-0 lg:pl-64">

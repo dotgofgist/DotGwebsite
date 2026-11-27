@@ -1,3 +1,4 @@
+import { recruitmentCopy as uiCopy } from "../../content/copy/recruitment.ts";
 import { shouldUsePublicMockFallback } from "@/lib/supabase/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { mapRecruitmentRowToRecruitment } from "./admin-mappers";
@@ -52,7 +53,7 @@ export async function getCurrentRecruitment(): Promise<Recruitment | null> {
     .maybeSingle();
 
   if (error) {
-    throw new Error("모집 정보를 불러오지 못했습니다.");
+    throw new Error(uiCopy.queries.error);
   }
 
   return data ? mapRecruitmentRowToRecruitment(data) : null;

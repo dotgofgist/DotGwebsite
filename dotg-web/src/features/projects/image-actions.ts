@@ -1,5 +1,7 @@
 "use server";
 
+import { projectsCopy as uiCopy } from "../../content/copy/projects.ts";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireContentManager } from "@/features/auth/server";
@@ -44,7 +46,7 @@ export async function updateProjectThumbnailAction(
   const projectId = formData.get("projectId");
 
   if (typeof projectId !== "string" || !uuidPattern.test(projectId)) {
-    return { status: "error", message: "Invalid project id." };
+    return { status: "error", message: uiCopy.imageActions.message };
   }
 
   const supabase = await createServerSupabaseClient();
@@ -55,15 +57,15 @@ export async function updateProjectThumbnailAction(
     .maybeSingle();
 
   if (existing.error) {
-    return { status: "error", message: "Could not load project image state." };
+    return { status: "error", message: uiCopy.imageActions.message2 };
   }
 
   if (!existing.data) {
-    return { status: "error", message: "Project not found." };
+    return { status: "error", message: uiCopy.imageActions.message3 };
   }
 
   const image = await validateImageFile(formData.get("image"), {
-    fieldName: "Project thumbnail",
+    fieldName: uiCopy.imageActions.fieldName,
     maxBytes: PROJECT_THUMBNAIL_MAX_BYTES,
     dimensions: PROJECT_THUMBNAIL_IMAGE_CONSTRAINTS,
   });
@@ -82,7 +84,7 @@ export async function updateProjectThumbnailAction(
     });
 
   if (upload.error) {
-    return { status: "error", message: "Could not upload the project image." };
+    return { status: "error", message: uiCopy.imageActions.message4 };
   }
 
   const updateQuery = supabase
@@ -100,15 +102,15 @@ export async function updateProjectThumbnailAction(
       return {
         status: "error",
         message:
-          "Image save failed and the uploaded object could not be cleaned up automatically.",
+          uiCopy.imageActions.message5,
       };
     }
 
     return {
       status: "error",
       message: update.error
-        ? "Could not save the project image."
-        : "The project image changed while you were editing. Please retry.",
+        ? uiCopy.imageActions.message6
+        : uiCopy.imageActions.message7,
     };
   }
 

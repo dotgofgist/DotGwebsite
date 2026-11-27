@@ -1,3 +1,5 @@
+import { sharedCopy as uiCopy } from "../../content/copy/shared.ts";
+import { formatCopy } from "../../content/copy/format.ts";
 import { ALLOWED_IMAGE_MIME_TYPES } from "./storage-constants.ts";
 
 export type ValidatedImageType = {
@@ -165,7 +167,7 @@ export async function detectImageType(
 
 function maxBytesMessage(fieldName: string, maxBytes: number): string {
   const mb = Math.floor(maxBytes / 1024 / 1024);
-  return `${fieldName} image must be ${mb}MB or smaller.`;
+  return formatCopy(uiCopy.storageValidation.text, { fieldName: fieldName, mb: mb });
 }
 
 function validateDimensions(
@@ -176,23 +178,23 @@ function validateDimensions(
   if (!constraints) return null;
 
   if (constraints.minWidth && dimensions.width < constraints.minWidth) {
-    return `${fieldName} image must be at least ${constraints.minWidth}px wide.`;
+    return formatCopy(uiCopy.storageValidation.text2, { fieldName: fieldName, constraintsMinWidth: constraints.minWidth });
   }
 
   if (constraints.minHeight && dimensions.height < constraints.minHeight) {
-    return `${fieldName} image must be at least ${constraints.minHeight}px tall.`;
+    return formatCopy(uiCopy.storageValidation.text3, { fieldName: fieldName, constraintsMinHeight: constraints.minHeight });
   }
 
   if (constraints.maxWidth && dimensions.width > constraints.maxWidth) {
-    return `${fieldName} image must be ${constraints.maxWidth}px wide or smaller.`;
+    return formatCopy(uiCopy.storageValidation.text4, { fieldName: fieldName, constraintsMaxWidth: constraints.maxWidth });
   }
 
   if (constraints.maxHeight && dimensions.height > constraints.maxHeight) {
-    return `${fieldName} image must be ${constraints.maxHeight}px tall or smaller.`;
+    return formatCopy(uiCopy.storageValidation.text5, { fieldName: fieldName, constraintsMaxHeight: constraints.maxHeight });
   }
 
   if (constraints.maxPixels && dimensions.width * dimensions.height > constraints.maxPixels) {
-    return `${fieldName} image has too many pixels.`;
+    return formatCopy(uiCopy.storageValidation.text6, { fieldName: fieldName });
   }
 
   return null;
@@ -207,11 +209,11 @@ export async function validateImageFile(
   },
 ): Promise<ImageValidationResult> {
   if (!isFile(value)) {
-    return { ok: false, message: "Select an image to upload." };
+    return { ok: false, message: uiCopy.storageValidation.message };
   }
 
   if (value.size <= 0) {
-    return { ok: false, message: "Empty files cannot be uploaded." };
+    return { ok: false, message: uiCopy.storageValidation.message2 };
   }
 
   if (value.size > options.maxBytes) {
@@ -219,19 +221,19 @@ export async function validateImageFile(
   }
 
   if (!allowedMimeTypes.has(value.type)) {
-    return { ok: false, message: "Only JPEG, PNG, or WebP images can be uploaded." };
+    return { ok: false, message: uiCopy.storageValidation.message3 };
   }
 
   const bytes = new Uint8Array(await value.arrayBuffer());
   const imageType = detectFromSignature(bytes);
 
   if (!imageType || imageType.mimeType !== value.type) {
-    return { ok: false, message: "The image file type is invalid." };
+    return { ok: false, message: uiCopy.storageValidation.message4 };
   }
 
   const dimensions = parseImageDimensions(bytes, imageType);
   if (!dimensions || dimensions.width <= 0 || dimensions.height <= 0) {
-    return { ok: false, message: "The image dimensions could not be verified." };
+    return { ok: false, message: uiCopy.storageValidation.message5 };
   }
 
   const dimensionError = validateDimensions(options.fieldName, dimensions, options.dimensions);

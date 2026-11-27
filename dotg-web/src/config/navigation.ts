@@ -1,26 +1,27 @@
+import { configCopy as uiCopy } from "../content/copy/config.ts";
 export type NavigationItem = {
   label: string;
   href: string;
 };
 
 export const publicNavigation: readonly NavigationItem[] = [
-  { label: "홈", href: "/" },
-  { label: "동아리 소개", href: "/about" },
-  { label: "프로젝트", href: "/projects" },
-  { label: "동아리원", href: "/profiles" },
-  { label: "모집 안내", href: "/recruitment" },
-  { label: "공지사항", href: "/notices" },
-  { label: "연락처", href: "/contact" },
-  { label: "자료실", href: "/downloads" },
-  { label: "플레이어 라운지", href: "/play" },
+  { label: uiCopy.navigation.publicNavigation1Label, href: "/" },
+  { label: uiCopy.navigation.publicNavigation2Label, href: "/about" },
+  { label: uiCopy.navigation.publicNavigation3Label, href: "/projects" },
+  { label: uiCopy.navigation.publicNavigation4Label, href: "/profiles" },
+  { label: uiCopy.navigation.publicNavigation5Label, href: "/recruitment" },
+  { label: uiCopy.navigation.publicNavigation6Label, href: "/notices" },
+  { label: uiCopy.navigation.publicNavigation7Label, href: "/contact" },
+  { label: uiCopy.navigation.publicNavigation8Label, href: "/downloads" },
+  { label: uiCopy.navigation.publicNavigation9Label, href: "/play" },
 ] as const;
 
 export const adminNavigation: readonly NavigationItem[] = [
-  { label: "대시보드", href: "/admin" },
-  { label: "프로젝트 관리", href: "/admin/projects" },
-  { label: "프로필 관리", href: "/admin/profiles" },
-  { label: "공지사항 관리", href: "/admin/notices" },
-  { label: "모집 관리", href: "/admin/recruitment" },
-  { label: "사이트 설정", href: "/admin/settings" },
-  { label: "자료실 관리", href: "/admin/downloads" },
+  { label: uiCopy.navigation.adminNavigation1Label, href: "/admin" },
+  { label: uiCopy.navigation.adminNavigation2Label, href: "/admin/projects" },
+  { label: uiCopy.navigation.adminNavigation3Label, href: "/admin/profiles" },
+  { label: uiCopy.navigation.adminNavigation4Label, href: "/admin/notices" },
+  { label: uiCopy.navigation.adminNavigation5Label, href: "/admin/recruitment" },
+  { label: uiCopy.navigation.adminNavigation6Label, href: "/admin/settings" },
+  { label: uiCopy.navigation.adminNavigation7Label, href: "/admin/downloads" },
 ] as const;

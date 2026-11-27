@@ -1,3 +1,5 @@
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+import { formatCopy } from "../../../content/copy/format.ts";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +16,7 @@ function ProjectThumbnail({ project }: ProjectCardProps) {
   if (project.thumbnailUrl) {
     return (
       <Image
-        alt={`${project.title} 대표 이미지`}
+        alt={formatCopy(uiCopy.projectCard.alt, { projectTitle: project.title })}
         className="h-full w-full rounded-md object-cover"
         height={360}
         src={project.thumbnailUrl}
@@ -52,7 +54,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.summary}
         </p>
         {project.tags.length > 0 ? (
-          <ul className="flex flex-wrap gap-2" aria-label="프로젝트 태그">
+          <ul className="flex flex-wrap gap-2" aria-label={uiCopy.projectCard.ariaLabel}>
             {project.tags.map((tag) => (
               <li key={tag}>
                 <Badge>{tag}</Badge>
@@ -65,7 +67,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             className={buttonClasses({ variant: "secondary" })}
             href={`/projects/${project.slug}`}
           >
-            {project.title} 상세 보기
+            {project.title}{uiCopy.projectCard.link}
           </Link>
         </div>
       </CardContent>

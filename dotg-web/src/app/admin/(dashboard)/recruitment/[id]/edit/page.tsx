@@ -1,3 +1,4 @@
+import { adminPagesCopy as uiCopy } from "../../../../../../content/copy/admin-pages.ts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -11,7 +12,7 @@ type EditRecruitmentPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "모집 정보 수정",
+  title: uiCopy.recruitmentIdEditPage.metadataTitle,
 };
 
 export default async function EditRecruitmentPage({
@@ -27,11 +28,11 @@ export default async function EditRecruitmentPage({
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        title="모집 정보 수정"
-        description="모집 본문과 절차를 함께 저장합니다."
+        title={uiCopy.recruitmentIdEditPage.title}
+        description={uiCopy.recruitmentIdEditPage.description}
         action={
           <Link className={buttonClasses({ variant: "secondary" })} href="/admin/recruitment">
-            목록으로
+            {uiCopy.recruitmentIdEditPage.link}
           </Link>
         }
       />

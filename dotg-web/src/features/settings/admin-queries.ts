@@ -1,3 +1,4 @@
+import { settingsCopy as uiCopy } from "../../content/copy/settings.ts";
 import { requireContentManager } from "@/features/auth/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import {
@@ -26,7 +27,7 @@ export async function getAdminSiteSettings(): Promise<
     .maybeSingle();
 
   if (error) {
-    throw new Error("사이트 설정을 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error);
   }
 
   return data ? mapSiteSettingsRowToAdminSettings(data) : undefined;
@@ -42,7 +43,7 @@ export async function getAllAdminContactItems(): Promise<AdminContactItem[]> {
     .order("created_at", { ascending: true });
 
   if (error) {
-    throw new Error("연락처 목록을 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error2);
   }
 
   return data.map((row) => mapContactItemRowToAdminContactItem(row));
@@ -65,7 +66,7 @@ export async function getAdminContactItemById(
     .maybeSingle();
 
   if (error) {
-    throw new Error("연락처를 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error3);
   }
 
   return data ? mapContactItemRowToAdminContactItem(data) : undefined;
@@ -81,7 +82,7 @@ export async function getAllAdminSocialLinks(): Promise<AdminSocialLink[]> {
     .order("created_at", { ascending: true });
 
   if (error) {
-    throw new Error("SNS 링크 목록을 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error4);
   }
 
   return data.map((row) => mapSocialLinkRowToAdminSocialLink(row));
@@ -104,7 +105,7 @@ export async function getAdminSocialLinkById(
     .maybeSingle();
 
   if (error) {
-    throw new Error("SNS 링크를 불러오지 못했습니다.");
+    throw new Error(uiCopy.adminQueries.error5);
   }
 
   return data ? mapSocialLinkRowToAdminSocialLink(data) : undefined;

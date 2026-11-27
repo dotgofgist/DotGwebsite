@@ -1,5 +1,7 @@
 "use client";
 
+import { authCopy as uiCopy } from "../../../content/copy/auth.ts";
+
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 
@@ -18,7 +20,7 @@ export function LoginSubmitButton({ disabled = false }: LoginSubmitButtonProps) 
       disabled={unavailable}
       type="submit"
     >
-      {pending ? "Signing in..." : "Sign in"}
+      {pending ? uiCopy.loginSubmitButton.text : uiCopy.loginSubmitButton.text2}
     </Button>
   );
 }

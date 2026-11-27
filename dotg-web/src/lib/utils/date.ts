@@ -1,3 +1,5 @@
+import { sharedCopy as uiCopy } from "../../content/copy/shared.ts";
+import { formatCopy } from "../../content/copy/format.ts";
 export function formatDate(value: string): string | null {
   const date = new Date(value);
 
@@ -24,11 +26,11 @@ export function formatDateRange(
   }
 
   if (start) {
-    return `${start}부터`;
+    return formatCopy(uiCopy.date.text, { start: start });
   }
 
   if (end) {
-    return `${end}까지`;
+    return formatCopy(uiCopy.date.text2, { end: end });
   }
 
   return null;

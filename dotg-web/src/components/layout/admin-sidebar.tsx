@@ -1,5 +1,7 @@
 "use client";
 
+import { layoutCopy as uiCopy } from "../../content/copy/layout.ts";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { adminNavigation } from "@/config/navigation";
@@ -14,12 +16,12 @@ export function AdminSidebar() {
       <div className="flex h-full flex-col p-5">
         <div className="space-y-1">
           <Link className="inline-flex rounded-md text-xl font-semibold" href="/admin">
-            DotG Admin
+            {uiCopy.adminSidebar.link}
           </Link>
-          <p className="text-xs leading-5 text-neutral-400">콘텐츠 관리 영역</p>
+          <p className="text-xs leading-5 text-neutral-400">{uiCopy.adminSidebar.description}</p>
         </div>
 
-        <nav aria-label="관리자 메뉴" className="mt-8 flex-1">
+        <nav aria-label={uiCopy.adminSidebar.ariaLabel} className="mt-8 flex-1">
           <ul className="grid gap-1">
             {adminNavigation.map((item) => {
               const active = isAdminNavigationItemActive(pathname, item.href);
@@ -46,7 +48,7 @@ export function AdminSidebar() {
           className="flex min-h-10 items-center rounded-md px-3 text-sm font-medium text-neutral-400 hover:bg-background hover:text-foreground focus-visible:bg-background"
           href="/"
         >
-          공개 사이트 보기
+          {uiCopy.adminSidebar.link2}
         </Link>
       </div>
     </aside>

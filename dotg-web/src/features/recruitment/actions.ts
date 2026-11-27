@@ -1,5 +1,7 @@
 "use server";
 
+import { recruitmentCopy as uiCopy } from "../../content/copy/recruitment.ts";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireContentManager } from "@/features/auth/server";
@@ -63,8 +65,8 @@ async function saveRecruitment(values: RecruitmentFormValues): Promise<{
         status: "error",
         message:
           error.code === "23514"
-            ? "모집 일정 또는 현재 모집 상태를 확인해 주세요."
-            : "모집 정보를 저장하지 못했습니다.",
+            ? uiCopy.actions.stateMessage
+            : uiCopy.actions.stateMessage2,
       },
     };
   }
@@ -99,7 +101,7 @@ export async function updateRecruitmentAction(
   if (!validation.ok) return validation.state;
 
   if (!validation.values.id) {
-    return { status: "error", message: "모집 정보 id가 없습니다." };
+    return { status: "error", message: uiCopy.actions.message };
   }
 
   const result = await saveRecruitment(validation.values);

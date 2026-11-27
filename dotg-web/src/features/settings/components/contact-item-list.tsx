@@ -1,3 +1,4 @@
+import { settingsCopy as uiCopy } from "../../../content/copy/settings.ts";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
@@ -13,8 +14,8 @@ export function ContactItemList({ contactItems }: ContactItemListProps) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
-          <h2 className="text-xl font-semibold tracking-normal">등록된 연락처가 없습니다</h2>
-          <p className="mt-3 text-sm leading-6 text-neutral-500">새 연락처를 추가해 주세요.</p>
+          <h2 className="text-xl font-semibold tracking-normal">{uiCopy.contactItemList.heading}</h2>
+          <p className="mt-3 text-sm leading-6 text-neutral-500">{uiCopy.contactItemList.description}</p>
         </CardContent>
       </Card>
     );
@@ -28,9 +29,9 @@ export function ContactItemList({ contactItems }: ContactItemListProps) {
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={item.isActive ? "success" : "default"}>
-                  {item.isActive ? "활성" : "비활성"}
+                  {item.isActive ? uiCopy.contactItemList.text : uiCopy.contactItemList.text2}
                 </Badge>
-                <span className="text-sm text-neutral-500">정렬 {item.sortOrder}</span>
+                <span className="text-sm text-neutral-500">{uiCopy.contactItemList.label}{item.sortOrder}</span>
               </div>
               <h3 className="text-lg font-semibold break-words">{item.label}</h3>
               <p className="text-sm font-medium break-words">{item.value}</p>
@@ -43,7 +44,7 @@ export function ContactItemList({ contactItems }: ContactItemListProps) {
               className={buttonClasses({ variant: "secondary" })}
               href={`/admin/settings/contacts/${item.id}/edit`}
             >
-              수정
+              {uiCopy.contactItemList.link}
             </Link>
           </CardContent>
         </Card>

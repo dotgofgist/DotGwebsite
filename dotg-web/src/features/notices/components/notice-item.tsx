@@ -1,3 +1,4 @@
+import { noticesCopy as uiCopy } from "../../../content/copy/notices.ts";
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -40,7 +41,7 @@ export function NoticeItem({ notice }: NoticeItemProps) {
           className={buttonClasses({ variant: "secondary" })}
           href={`/notices/${notice.slug}`}
         >
-          {notice.title} 읽기
+          {notice.title}{uiCopy.noticeItem.link}
         </Link>
       </CardContent>
     </Card>

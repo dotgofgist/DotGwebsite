@@ -1,4 +1,7 @@
 "use client";
+
+import { gameSocialCopy as uiCopy } from "../../content/copy/game-social.ts";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -25,12 +28,12 @@ export function AccountMenu() {
       const { error } = await createBrowserSupabaseClient().auth.signOut({ scope: "local" });
       if (error) throw error;
       setSignedIn(false); router.replace("/login"); router.refresh();
-    } catch { setMessage("로그아웃하지 못했습니다. 다시 시도해 주세요."); }
+    } catch { setMessage(uiCopy.accountMenu.message); }
     finally { setPending(false); }
   }
   const linkClass = "inline-flex min-h-10 items-center rounded-md px-3 text-sm hover:bg-surface focus-visible:bg-surface";
-  return <nav aria-label="계정 메뉴" className="flex flex-wrap items-center justify-end gap-1">
-    {signedIn ? <><Link className={linkClass} href="/account">프로필 설정</Link><Link className={linkClass} href="/friends">친구</Link><button type="button" className={linkClass} disabled={pending} onClick={() => void logout()}>{pending ? "로그아웃 중…" : "로그아웃"}</button></> : <><Link className={linkClass} href="/login">로그인</Link><Link className={`${linkClass} font-semibold text-primary`} href="/signup">회원가입</Link></>}
+  return <nav aria-label={uiCopy.accountMenu.ariaLabel} className="flex flex-wrap items-center justify-end gap-1">
+    {signedIn ? <><Link className={linkClass} href="/account">{uiCopy.accountMenu.link}</Link><Link className={linkClass} href="/friends">{uiCopy.accountMenu.link2}</Link><button type="button" className={linkClass} disabled={pending} onClick={() => void logout()}>{pending ? uiCopy.accountMenu.text : uiCopy.accountMenu.text2}</button></> : <><Link className={linkClass} href="/login">{uiCopy.accountMenu.link3}</Link><Link className={`${linkClass} font-semibold text-primary`} href="/signup">{uiCopy.accountMenu.link4}</Link></>}
     {message && <p role="alert" className="w-full text-right text-sm">{message}</p>}
   </nav>;
 }

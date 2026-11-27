@@ -1,10 +1,11 @@
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
 import { buttonClasses } from "@/components/ui/button";
 import type { ProjectLink, ProjectLinkType } from "../types";
 
 const linkTypeLabels: Record<ProjectLinkType, string> = {
   github: "GitHub",
-  website: "웹사이트",
-  download: "다운로드",
+  website: uiCopy.projectLinks.linkTypeLabelsWebsite,
+  download: uiCopy.projectLinks.linkTypeLabelsDownload,
   youtube: "YouTube",
   steam: "Steam",
   itchio: "itch.io",
@@ -26,7 +27,7 @@ export function ProjectLinks({ links }: ProjectLinksProps) {
   if (configuredLinks.length === 0) {
     return (
       <p className="text-sm leading-6 text-neutral-600 dark:text-neutral-300">
-        아직 연결된 외부 링크가 없습니다.
+        {uiCopy.projectLinks.description}
       </p>
     );
   }
@@ -41,7 +42,7 @@ export function ProjectLinks({ links }: ProjectLinksProps) {
             rel="noreferrer noopener"
             target="_blank"
           >
-            {link.label || linkTypeLabels[link.type]} 새 탭에서 열기
+            {link.label || linkTypeLabels[link.type]}{uiCopy.projectLinks.a}
           </a>
         </li>
       ))}

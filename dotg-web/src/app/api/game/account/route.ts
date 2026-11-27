@@ -1,3 +1,4 @@
+import { gameApiCopy as uiCopy } from "../../../../content/copy/game-api.ts";
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -10,24 +11,24 @@ const reply = (value: unknown, status = 200) => NextResponse.json(value, { statu
 
 export async function POST(request: Request) {
   // This endpoint has no browser credentials or CORS; the device token is mandatory.
-  if (request.headers.has("cookie") || request.headers.has("origin")) return reply({ error: "게임에서 요청해 주세요." }, 403);
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return reply({ error: "JSON 요청이 필요합니다." }, 415);
+  if (request.headers.has("cookie") || request.headers.has("origin")) return reply({ error: uiCopy.account.error }, 403);
+  if (!request.headers.get("content-type")?.startsWith("application/json")) return reply({ error: uiCopy.account.error2 }, 415);
   let input;
   try {
     const body = await request.text();
-    if (new TextEncoder().encode(body).length > 4096) return reply({ error: "요청이 너무 큽니다." }, 413);
+    if (new TextEncoder().encode(body).length > 4096) return reply({ error: uiCopy.account.error3 }, 413);
     input = validateNativeRequest(JSON.parse(body));
-  } catch (error) { return reply({ error: error instanceof SyntaxError ? "JSON 요청을 확인해 주세요." : error instanceof Error ? error.message : "입력을 확인해 주세요." }, 400); }
-  if (!isSupabaseConfigured()) return reply({ error: "계정 서비스를 준비하고 있습니다." }, 503);
+  } catch (error) { return reply({ error: error instanceof SyntaxError ? uiCopy.account.error4 : error instanceof Error ? error.message : uiCopy.account.error5 }, 400); }
+  if (!isSupabaseConfigured()) return reply({ error: uiCopy.account.error6 }, 503);
   try {
     const db = await createServerSupabaseClient();
     const { data, error } = await db.rpc("game_native_social", input);
     if (error) {
-      if (error.code === "28000") return reply({ error: "로그인이 만료됐어요. 다시 로그인해 주세요." }, 401);
-      if (error.code === "23505") return reply({ error: "이미 사용 중인 사용자 ID입니다." }, 409);
+      if (error.code === "28000") return reply({ error: uiCopy.account.error7 }, 401);
+      if (error.code === "23505") return reply({ error: uiCopy.account.error8 }, 409);
       if (error.code === "P0001") return reply({ error: error.message }, 400);
-      if (["23514", "23502", "22P02"].includes(error.code)) return reply({ error: "입력 값을 확인해 주세요." }, 400);
-      return reply({ error: "계정 서비스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요." }, 503);
+      if (["23514", "23502", "22P02"].includes(error.code)) return reply({ error: uiCopy.account.error9 }, 400);
+      return reply({ error: uiCopy.account.error10 }, 503);
     }
     if (input.action === "dashboard" && data && typeof data === "object" && !Array.isArray(data)) {
       const profile = data.profile;
@@ -36,5 +37,5 @@ export async function POST(request: Request) {
       }
     }
     return reply(data);
-  } catch { return reply({ error: "계정 서비스에 연결하지 못했어요. 다시 시도해 주세요." }, 503); }
+  } catch { return reply({ error: uiCopy.account.error11 }, 503); }
 }

@@ -1,3 +1,4 @@
+import { layoutCopy as uiCopy } from "../../content/copy/layout.ts";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { publicNavigation } from "@/config/navigation";
@@ -16,13 +17,13 @@ export async function PublicFooter() {
             {siteSettings.shortDescription}
           </p>
           <p className="text-xs text-neutral-500">
-            © {currentYear} {siteSettings.name}. All rights reserved.
+            © {currentYear} {siteSettings.name}{uiCopy.publicFooter.description}
           </p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          <nav aria-label="바닥글 메뉴">
-            <p className="mb-3 text-sm font-semibold">빠른 링크</p>
+          <nav aria-label={uiCopy.publicFooter.ariaLabel}>
+            <p className="mb-3 text-sm font-semibold">{uiCopy.publicFooter.description2}</p>
             <ul className="grid gap-2">
               {publicNavigation.map((item) => (
                 <li key={item.href}>
@@ -38,12 +39,12 @@ export async function PublicFooter() {
           </nav>
 
           <div>
-            <p className="mb-3 text-sm font-semibold">관리</p>
+            <p className="mb-3 text-sm font-semibold">{uiCopy.publicFooter.description3}</p>
             <Link
               className="inline-flex min-h-8 items-center rounded-md text-sm text-neutral-600 hover:text-foreground focus-visible:text-foreground dark:text-neutral-300"
               href="/admin/login"
             >
-              관리자 로그인
+              {uiCopy.publicFooter.link}
             </Link>
           </div>
         </div>

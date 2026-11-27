@@ -1,5 +1,7 @@
 "use client";
 
+import { projectsCopy as uiCopy } from "../../../content/copy/projects.ts";
+
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +14,7 @@ export function ProjectSubmitButton({ label }: ProjectSubmitButtonProps) {
 
   return (
     <Button aria-disabled={pending} disabled={pending} type="submit">
-      {pending ? "Saving..." : label}
+      {pending ? uiCopy.projectSubmitButton.text : label}
     </Button>
   );
 }
